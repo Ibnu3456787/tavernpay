@@ -1,0 +1,58 @@
+=== VIDEO SHOOT #15 2026-11-30T12:57:42Z ===
+--- GetStats BEFORE ---
+height: 0
+data: (struct{(14 int64),(1 int64),(3 int64),(3 int64),(1 int64),(1 int64),(4000000 int64),(2000000 int64),(200000 int64),(6200000 int64),(2 int64),(8 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Stats)
+--- CreateInvoice #15 (creator) ---
+Enter password.
+(15 int64)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   7312323
+HEIGHT:     1524679
+STORAGE DELTA:  3701 bytes
+STORAGE FEE:    370100ugnot
+TOTAL TX COST:  380100ugnot
+EVENTS:     [{"bytes_delta":3701,"fee_delta":{"denom":"ugnot","amount":370100},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    dPMna7BaaWt42J1dhVNn9ISephC1Q0wVkuEAw7yXI1o=
+--- Pay #15 (payer, 1000000ugnot) ---
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   9459539
+HEIGHT:     1524681
+STORAGE DELTA:  3289 bytes
+STORAGE FEE:    328900ugnot
+TOTAL TX COST:  338900ugnot
+EVENTS:     [{"from":"g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw","to":"g146cvn65k9nde99vfmnukpkknjjyldexe7dff8p","coins":[{"denom":"ugnot","amount":1000000}]},{"bytes_delta":3289,"fee_delta":{"denom":"ugnot","amount":328900},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    vbuD9ktaXdE7Jxl5h9eDPmvH8BIkPgF1WHqBDqMLalQ=
+--- GetInvoice(15) after pay ---
+height: 0
+data: (struct{(15 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("Demo video invoice — Winterfest barrel" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("paid" string),( string),( string),(1796043466 int64),(1796648266 int64),(1796043473 int64),(1796648273 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+--- ConfirmDelivery #15 (payer) ---
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   6978979
+HEIGHT:     1524683
+STORAGE DELTA:  4 bytes
+STORAGE FEE:    400ugnot
+TOTAL TX COST:  10400ugnot
+EVENTS:     [{"from":"g146cvn65k9nde99vfmnukpkknjjyldexe7dff8p","to":"g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre","coins":[{"denom":"ugnot","amount":1000000}]},{"bytes_delta":4,"fee_delta":{"denom":"ugnot","amount":400},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    MYyxPoNBO+gb3z8WCPYlBUVCBCoe1kA7cPdD/5zD30M=
+--- GetInvoice(15) after confirm ---
+height: 0
+data: (struct{(15 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("Demo video invoice — Winterfest barrel" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("released" string),( string),( string),(1796043466 int64),(1796648266 int64),(1796043473 int64),(1796648273 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+--- GetStats AFTER ---
+height: 0
+data: (struct{(15 int64),(1 int64),(3 int64),(4 int64),(1 int64),(1 int64),(4000000 int64),(2000000 int64),(200000 int64),(6200000 int64),(2 int64),(9 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Stats)

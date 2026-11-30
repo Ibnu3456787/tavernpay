@@ -1,0 +1,42 @@
+=== GetStats() — after video shoot #15 ===
+height: 0
+data: (struct{(15 int64),(1 int64),(3 int64),(4 int64),(1 int64),(1 int64),(4000000 int64),(2000000 int64),(200000 int64),(6200000 int64),(2 int64),(9 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Stats)
+
+=== GetInvoice(15) — released ===
+height: 0
+data: (struct{(15 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("Demo video invoice — Winterfest barrel" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("released" string),( string),( string),(1796043466 int64),(1796648266 int64),(1796043473 int64),(1796648273 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+
+=== GetInvoice(2) — refunded after appeal ===
+height: 0
+data: (struct{(2 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("Second barrel" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("refunded" string),("release" string),("Ale never arrived" string),(1796042582 int64),(1796647382 int64),(1796042589 int64),(1796647389 int64),(1796042630 int64),(1796042634 int64),(1796215434 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+
+=== GetAgent(buyer-bot) ===
+Log: --= Error =--
+Data: &errors.errorString{s:"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay:0:0: name g1rhcndeklpwhde5xpwkpgkgkjppey8vyp8xkucl not declared:\n--- preprocess stack ---\nstack 0: package gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay:0:0\n------------------------"}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - VM panic: gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay:0:0: name g1rhcndeklpwhde5xpwkpgkgkjppey8vyp8xkucl not declared:
+--- preprocess stack ---
+stack 0: package gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay:0:0
+------------------------
+Stacktrace:
+
+
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:93
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1571
+    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1520
+    4  /usr/local/go/src/runtime/panic.go:783
+... 29 more lines elided
+gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay:0:0: name g1rhcndeklpwhde5xpwkpgkgkjppey8vyp8xkucl not declared:
+--- preprocess stack ---
+stack 0: package gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay:0:0
+------------------------
+
+=== GetInvoice(9) — disputed, refund ruling, AppealUntil 1796215561 ===
+height: 0
+data: (struct{(9 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("S7 ruling executes" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("disputed" string),("refund" string),("Wrong goods delivered" string),(1796042751 int64),(1796647551 int64),(1796042755 int64),(1796647555 int64),(1796042758 int64),(1796042761 int64),(1796215561 int64),(100000 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+height: 0
+data: (struct{("g1rhcndeklpwhde5xpwkpgkgkjppey8vyp8xkucl" .uverse.address),("g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d" .uverse.address),("buyer-bot" string),(2500000 int64),(2000000 int64),(1000000 int64),(1798634714 int64),(false bool),(1796042714 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Agent)
+height: 0
+data: (struct{(14 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("Release ruling - B.3 evidence" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("disputed" string),("release" string),("Release ruling test" string),(1796042998 int64),(1796647798 int64),(1796043002 int64),(1796647802 int64),(1796043013 int64),(1796043016 int64),(1796215816 int64),(100000 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)

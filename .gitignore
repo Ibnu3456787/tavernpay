@@ -1,0 +1,22 @@
+# Dependencies / build output
+node_modules/
+.next/
+out/
+dist/
+
+# Keys, secrets, env (NEVER commit these)
+keys/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs / OS / editor
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+*.tsbuildinfo

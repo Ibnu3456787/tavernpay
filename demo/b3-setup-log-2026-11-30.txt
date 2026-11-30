@@ -1,0 +1,19 @@
+=== B.3 setup: release-ruling invoice (expect id 14) ===
+OK!
+HEIGHT:     1524548
+TX HASH:    vMcPqqnYADrTaG4+yOFt+Hr49UXvCoZTmWXw+Zqeh0w=
+=== Pay #14 ===
+OK!
+HEIGHT:     1524549
+TX HASH:    jVmzqpV/Cb89vMqYAs1GtefPHr1bbYwgbM4ZwbaLCCw=
+=== OpenDispute #14 ===
+OK!
+HEIGHT:     1524551
+TX HASH:    n3Nrsj34Ejx1VCnR5r9yKL/SXYKtibRs6naxsDkuUIE=
+=== RuleDispute #14 release + 100k bond ===
+OK!
+HEIGHT:     1524552
+TX HASH:    40rQiFOewIJ+hbWC4SrOCJSqD7C247X+8Oyhc1WkpiM=
+=== Verify GetInvoice(14) ===
+height: 0
+data: (struct{(14 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("Release ruling - B.3 evidence" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("disputed" string),("release" string),("Release ruling test" string),(1796042998 int64),(1796647798 int64),(1796043002 int64),(1796647802 int64),(1796043013 int64),(1796043016 int64),(1796215816 int64),(

@@ -1,0 +1,1033 @@
+=== FUNDING 2026-11-30T12:41:54Z ===
+--- fund creator g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre 2000000ugnot ---
+Enter password.
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   1238000
+HEIGHT:     1524411
+EVENTS:     [{"from":"g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd","to":"g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre","coins":[{"denom":"ugnot","amount":2000000}]}]
+INFO:       
+TX HASH:    L1kUxw+IhfwCpUzNMFBDEsc6mET7+QhRjGuu91UCmto=
+--- fund payer g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw 10000000ugnot ---
+Enter password.
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   1238024
+HEIGHT:     1524412
+EVENTS:     [{"from":"g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd","to":"g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw","coins":[{"denom":"ugnot","amount":10000000}]}]
+INFO:       
+TX HASH:    hbqaih30d1PWSwZuXyXPrHuNGbpZAu7W0HuGJx2y4pM=
+--- fund judge g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w 2000000ugnot ---
+Enter password.
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   1238000
+HEIGHT:     1524413
+EVENTS:     [{"from":"g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd","to":"g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w","coins":[{"denom":"ugnot","amount":2000000}]}]
+INFO:       
+TX HASH:    fO9KdC03iCAcEA0J2MoO4cSC8hIxa0+K31xYH8SdjRw=
+--- fund owner g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d 5000000ugnot ---
+Enter password.
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   1238000
+HEIGHT:     1524414
+EVENTS:     [{"from":"g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd","to":"g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d","coins":[{"denom":"ugnot","amount":5000000}]}]
+INFO:       
+TX HASH:    iyEw6D1xIUMwFMKmF5HqJhJBTfIi9SiKpnwmrRaIlz0=
+--- fund agent g1rhcndeklpwhde5xpwkpgkgkjppey8vyp8xkucl 1000000ugnot ---
+Enter password.
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   1238000
+HEIGHT:     1524415
+EVENTS:     [{"from":"g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd","to":"g1rhcndeklpwhde5xpwkpgkgkjppey8vyp8xkucl","coins":[{"denom":"ugnot","amount":1000000}]}]
+INFO:       
+TX HASH:    eK5Hj/bNbwL9BrUiLeMxSH6mCvZxER9lXSwjARiy38E=
+=== funding done ===
+== g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre
+height: 0
+data: "2000000ugnot"
+== g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw
+height: 0
+data: "10000000ugnot"
+== g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w
+height: 0
+data: "2000000ugnot"
+== g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d
+height: 0
+data: "5000000ugnot"
+== g1rhcndeklpwhde5xpwkpgkgkjppey8vyp8xkucl
+height: 0
+data: "1000000ugnot"
+== g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd
+height: 0
+data: "74730800ugnot"
+--- S1a CreateInvoice #1 ---
+Enter password.
+GAS WANTED: 10000000
+GAS USED:   1401303
+HEIGHT:     0
+EVENTS:     []
+INFO:       suggested gas-wanted (gas used + 5%): 1471369
+TX HASH:    
+--= Error =--
+Data: internal error
+Msg Traces:
+    0  github.com/gnolang/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:recovered: wrong number of arguments in call to CreateInvoice: want 5 got 2
+stack:
+goroutine 649386995 [running]:
+runtime/debug.Stack()
+	/usr/local/go/src/runtime/debug/stack.go:26 +0x5e
+github.com/gnolang/gno/tm2/pkg/sdk.(*BaseApp).runTx.func1()
+	/gnoroot/tm2/pkg/sdk/baseapp.go:964 +0x1b6
+panic({0x1676360?, 0xc1d12520e0?})
+	/usr/local/go/src/runtime/panic.go:783 +0x132
+github.com/gnolang/gno/gno.land/pkg/sdk/vm.(*VMKeeper).Call(_, {{0x1ce82f8, 0xc0fbd806c0}, 0x1, {0x1ce56e0, 0xc1c2e69a50}, {0x1ce84f0, 0xc19b6a9080}, {0xc10f9f17a0, 0x6}, ...}, ...)
+	/gnoroot/gno.land/pkg/sdk/vm/keeper.go:1434 +0x1ca5
+github.com/gnolang/gno/gno.land/pkg/sdk/vm.vmHandler.handleMsgCall({_}, {{0x1ce82f8, 0xc14ea561b0}, 0x1, {0x1ce56e0, 0xc1c2e69a50}, {0x1ce84f0, 0xc19b6a9080}, {0xc10f9f17a0, 0x6}, ...}, ...)
+	/gnoroot/gno.land/pkg/sdk/vm/handler.go:56 +0x85
+github.com/gnolang/gno/gno.land/pkg/sdk/vm.vmHandler.Process({_}, {{0x1ce82f8, 0xc14ea561b0}, 0x1, {0x1ce56e0, 0xc1c2e69a50}, {0x1ce84f0, 0xc19b6a9080}, {0xc10f9f17a0, 0x6}, ...}, ...)
+	/gnoroot/gno.land/pkg/sdk/vm/handler.go:32 +0xfb
+github.com/gnolang/gno/tm2/pkg/sdk.(*BaseApp).runMsgs(_, {{0x1ce82f8, 0xc14ea561b0}, 0x1, {0x1ce56e0, 0xc1c2e69a50}, {0x1ce84f0, 0xc19b6a9080}, {0xc10f9f17a0, 0x6}, ...}, ...)
+... 46 more lines elided
+--= /Error =--
+Log: --= Error =--
+Data: errors.FmtError{format:"invoice not found", args:[]interface {}(nil)}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - VM panic: invoice not found
+Stacktrace:
+panic: invoice not found
+require at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:163
+mustGetInvoice at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:211
+GetInvoice at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:561
+
+
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:88
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1560
+    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1520
+... 30 more lines elided
+invoice not found
+### S1a CreateInvoice #1 (as creator) 2026-11-30T12:42:42Z
+Enter password.
+(1 int64)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   4918035
+HEIGHT:     1524425
+STORAGE DELTA:  2760 bytes
+STORAGE FEE:    276000ugnot
+TOTAL TX COST:  286000ugnot
+EVENTS:     [{"bytes_delta":2760,"fee_delta":{"denom":"ugnot","amount":276000},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    XeWFQAqbPseT2KDt/igGL4Tfh4T+Ymz08L/+uswEaKw=
+### qeval GetInvoice(1)
+height: 0
+data: (struct{(1 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),( .uverse.address),( .uverse.address),(1000000 int64),("Barrel of ember ale - Winterfest order" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("created" string),( string),( string),(1796042562 int64),(1796647362 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+### S1b Pay #1 (as payer) 2026-11-30T12:42:46Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   7082224
+HEIGHT:     1524426
+STORAGE DELTA:  2243 bytes
+STORAGE FEE:    224300ugnot
+TOTAL TX COST:  234300ugnot
+EVENTS:     [{"from":"g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw","to":"g146cvn65k9nde99vfmnukpkknjjyldexe7dff8p","coins":[{"denom":"ugnot","amount":1000000}]},{"bytes_delta":2243,"fee_delta":{"denom":"ugnot","amount":224300},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    9VsroPqKcEbDtWIBu/fzgA76wFwQRvV2m0CCsIyBdOs=
+### qeval GetInvoice(1) after pay
+height: 0
+data: (struct{(1 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("Barrel of ember ale - Winterfest order" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("paid" string),( string),( string),(1796042562 int64),(1796647362 int64),(1796042566 int64),(1796647366 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+### S1c ConfirmDelivery #1 (as payer) 2026-11-30T12:42:49Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   6112435
+HEIGHT:     1524427
+STORAGE DELTA:  4 bytes
+STORAGE FEE:    400ugnot
+TOTAL TX COST:  10400ugnot
+EVENTS:     [{"from":"g146cvn65k9nde99vfmnukpkknjjyldexe7dff8p","to":"g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre","coins":[{"denom":"ugnot","amount":1000000}]},{"bytes_delta":4,"fee_delta":{"denom":"ugnot","amount":400},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    YUnruOvohtUAwOJv48BxeaRra0ISb10k+20G6A9IPT4=
+### qeval GetInvoice(1) after confirm
+height: 0
+data: (struct{(1 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("Barrel of ember ale - Winterfest order" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("released" string),( string),( string),(1796042562 int64),(1796647362 int64),(1796042566 int64),(1796647366 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+creator after S1 balance: data: "2714000ugnot"
+### qeval GetStats
+height: 0
+data: (struct{(1 int64),(0 int64),(0 int64),(1 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(1 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Stats)
+### S2a CreateInvoice #2 (as creator) 2026-11-30T12:43:02Z
+Enter password.
+(2 int64)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   5162474
+HEIGHT:     1524431
+STORAGE DELTA:  3695 bytes
+STORAGE FEE:    369500ugnot
+TOTAL TX COST:  379500ugnot
+EVENTS:     [{"bytes_delta":3695,"fee_delta":{"denom":"ugnot","amount":369500},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    zun5ceo9o9drp2qn7k56CrZmCjC1oB9zuCfWdWsydm0=
+### S2b Pay #2 WRONG 999999 (expect reject) (as payer) 2026-11-30T12:43:05Z
+Enter password.
+GAS WANTED: 10000000
+GAS USED:   4900440
+HEIGHT:     0
+EVENTS:     []
+INFO:       vm.version=v1.8.0-rc.1, suggested gas-wanted (gas used + 5%): 5145462
+TX HASH:    
+--= Error =--
+Data: wrong amount: sent 999999, expected 1000000
+Msg Traces:
+    0  github.com/gnolang/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"wrong amount: sent 999999, expected 1000000", args:[]interface {}(nil)}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - VM panic: wrong amount: sent 999999, expected 1000000
+Stacktrace:
+panic: wrong amount: sent 999999, expected 1000000
+require at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:163
+requireExactSend at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:250
+Pay at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:337
+
+
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:88
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1560
+    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1514
+... 30 more lines elided,events:[]
+--= /Error =--
+### qeval GetInvoice(2) after wrong-pay (still created)
+height: 0
+data: (struct{(2 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),( .uverse.address),( .uverse.address),(1000000 int64),("Second barrel" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("created" string),( string),( string),(1796042582 int64),(1796647382 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+### S2c Pay #2 correct (as payer) 2026-11-30T12:43:08Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   7235724
+HEIGHT:     1524433
+STORAGE DELTA:  3219 bytes
+STORAGE FEE:    321900ugnot
+TOTAL TX COST:  331900ugnot
+EVENTS:     [{"from":"g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw","to":"g146cvn65k9nde99vfmnukpkknjjyldexe7dff8p","coins":[{"denom":"ugnot","amount":1000000}]},{"bytes_delta":3219,"fee_delta":{"denom":"ugnot","amount":321900},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    WD8ZmaH0GCGSH+hEXhVf0wLOpx5MNj9VwfJaCk3I6qo=
+### S2d Pay #2 AGAIN (expect reject) (as payer) 2026-11-30T12:43:12Z
+Enter password.
+GAS WANTED: 10000000
+GAS USED:   4391602
+HEIGHT:     0
+EVENTS:     []
+INFO:       vm.version=v1.8.0-rc.1, suggested gas-wanted (gas used + 5%): 4611183
+TX HASH:    
+--= Error =--
+Data: invoice not payable
+Msg Traces:
+    0  github.com/gnolang/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"invoice not payable", args:[]interface {}(nil)}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - VM panic: invoice not payable
+Stacktrace:
+panic: invoice not payable
+require at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:163
+checkPayable at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:286
+Pay at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:336
+
+
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:88
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1560
+    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1514
+... 30 more lines elided,events:[]
+--= /Error =--
+### qeval GetInvoice(2) after double-pay attempt
+height: 0
+data: (struct{(2 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("Second barrel" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("paid" string),( string),( string),(1796042582 int64),(1796647382 int64),(1796042589 int64),(1796647389 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+### qeval GetStats
+height: 0
+data: (struct{(2 int64),(1 int64),(0 int64),(1 int64),(0 int64),(0 int64),(1000000 int64),(0 int64),(0 int64),(1000000 int64),(0 int64),(2 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Stats)
+### S3a RegisterAgent buyer-bot (as owner) 2026-11-30T12:43:21Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   4263447
+HEIGHT:     1524437
+STORAGE DELTA:  2340 bytes
+STORAGE FEE:    234000ugnot
+TOTAL TX COST:  244000ugnot
+EVENTS:     [{"bytes_delta":2340,"fee_delta":{"denom":"ugnot","amount":234000},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    aq/NlI9/xS12VRy6xAnD5lavhOXIfpTimDnLpXpRIHA=
+### qeval GetAgent after register
+height: 0
+data: (struct{("g1rhcndeklpwhde5xpwkpgkgkjppey8vyp8xkucl" .uverse.address),("g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d" .uverse.address),("buyer-bot" string),(2500000 int64),(0 int64),(0 int64),(1798634603 int64),(false bool),(1796042603 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Agent)
+### S3b FundAgent 2 GNOT (as owner) 2026-11-30T12:43:26Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   5369812
+HEIGHT:     1524438
+STORAGE DELTA:  25 bytes
+STORAGE FEE:    2500ugnot
+TOTAL TX COST:  12500ugnot
+EVENTS:     [{"from":"g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d","to":"g146cvn65k9nde99vfmnukpkknjjyldexe7dff8p","coins":[{"denom":"ugnot","amount":2000000}]},{"bytes_delta":25,"fee_delta":{"denom":"ugnot","amount":2500},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    Hk/jaZNxtMcqi+C8y2jFUCcC6U5E/rF7dvp/OxSmvto=
+### qeval GetAgent after fund
+height: 0
+data: (struct{("g1rhcndeklpwhde5xpwkpgkgkjppey8vyp8xkucl" .uverse.address),("g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d" .uverse.address),("buyer-bot" string),(2500000 int64),(2000000 int64),(0 int64),(1798634603 int64),(false bool),(1796042603 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Agent)
+### S3c CreateInvoice #3 (as creator) 2026-11-30T12:43:29Z
+Enter password.
+(3 int64)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   5693021
+HEIGHT:     1524439
+STORAGE DELTA:  3692 bytes
+STORAGE FEE:    369200ugnot
+TOTAL TX COST:  379200ugnot
+EVENTS:     [{"bytes_delta":3692,"fee_delta":{"denom":"ugnot","amount":369200},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    yC30AzicOz8QG5BGfInD6bpaXaTor+zP2zJcaNT+MJM=
+### S3d PayAsAgent #3 (no send) (as agent) 2026-11-30T12:43:32Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   8330021
+HEIGHT:     1524440
+STORAGE DELTA:  3323 bytes
+STORAGE FEE:    332300ugnot
+TOTAL TX COST:  342300ugnot
+EVENTS:     [{"bytes_delta":3323,"fee_delta":{"denom":"ugnot","amount":332300},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    9xHXDH/2tbcOYcX4C1G1c00fayClqoEvZqd2Zk78A6c=
+### qeval GetInvoice(3) after agent pay
+height: 0
+data: (struct{(3 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d" .uverse.address),("g1rhcndeklpwhde5xpwkpgkgkjppey8vyp8xkucl" .uverse.address),(1000000 int64),("Agent order - 2 kegs" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("paid" string),( string),( string),(1796042610 int64),(1796647410 int64),(1796042613 int64),(1796647413 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+### qeval GetAgent after agent pay
+height: 0
+data: (struct{("g1rhcndeklpwhde5xpwkpgkgkjppey8vyp8xkucl" .uverse.address),("g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d" .uverse.address),("buyer-bot" string),(2500000 int64),(2000000 int64),(1000000 int64),(1798634603 int64),(false bool),(1796042603 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Agent)
+### S3e ConfirmDelivery #3 (owner as payer) (as owner) 2026-11-30T12:43:37Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   6544596
+HEIGHT:     1524442
+STORAGE DELTA:  4 bytes
+STORAGE FEE:    400ugnot
+TOTAL TX COST:  10400ugnot
+EVENTS:     [{"from":"g146cvn65k9nde99vfmnukpkknjjyldexe7dff8p","to":"g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre","coins":[{"denom":"ugnot","amount":1000000}]},{"bytes_delta":4,"fee_delta":{"denom":"ugnot","amount":400},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    boPiqR6jqa8JKmn/vQNd7z2FPtLOVGTJoSv2klfdkLs=
+### qeval GetInvoice(3) after confirm
+height: 0
+data: (struct{(3 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d" .uverse.address),("g1rhcndeklpwhde5xpwkpgkgkjppey8vyp8xkucl" .uverse.address),(1000000 int64),("Agent order - 2 kegs" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("released" string),( string),( string),(1796042610 int64),(1796647410 int64),(1796042613 int64),(1796647413 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+### qeval GetStats
+height: 0
+data: (struct{(3 int64),(1 int64),(0 int64),(2 int64),(0 int64),(0 int64),(1000000 int64),(1000000 int64),(0 int64),(2000000 int64),(1 int64),(3 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Stats)
+payer BEFORE S4 balance: data: "7423400ugnot"
+creator BEFORE S4 balance: data: "2955300ugnot"
+judge BEFORE S4 balance: data: "2000000ugnot"
+### S4a OpenDispute #2 (as payer) 2026-11-30T12:43:47Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   4895022
+HEIGHT:     1524445
+STORAGE DELTA:  45 bytes
+STORAGE FEE:    4500ugnot
+TOTAL TX COST:  14500ugnot
+EVENTS:     [{"bytes_delta":45,"fee_delta":{"denom":"ugnot","amount":4500},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    v4nRCsPgEa0NAWOeJWpIlwmOkwSNuHENZ6JKGNRDN4Q=
+### qeval GetInvoice(2) disputed
+height: 0
+data: (struct{(2 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("Second barrel" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("disputed" string),( string),("Ale never arrived" string),(1796042582 int64),(1796647382 int64),(1796042589 int64),(1796647389 int64),(1796042630 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+### S4b RuleDispute #2 release + bond 100000 (as judge) 2026-11-30T12:43:53Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   6186671
+HEIGHT:     1524446
+STORAGE DELTA:  36 bytes
+STORAGE FEE:    3600ugnot
+TOTAL TX COST:  13600ugnot
+EVENTS:     [{"from":"g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w","to":"g146cvn65k9nde99vfmnukpkknjjyldexe7dff8p","coins":[{"denom":"ugnot","amount":100000}]},{"bytes_delta":36,"fee_delta":{"denom":"ugnot","amount":3600},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    BlqrjdyrqUDyJq7Rljz+Cn2UsMqR+hJ7t1GNVzwhRO0=
+### qeval GetInvoice(2) ruled - CHECK JudgeBond=100000
+height: 0
+data: (struct{(2 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("Second barrel" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("disputed" string),("release" string),("Ale never arrived" string),(1796042582 int64),(1796647382 int64),(1796042589 int64),(1796647389 int64),(1796042630 int64),(1796042634 int64),(1796215434 int64),(100000 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+### qeval GetStats
+height: 0
+data: (struct{(3 int64),(0 int64),(1 int64),(2 int64),(0 int64),(0 int64),(1000000 int64),(1000000 int64),(100000 int64),(2100000 int64),(1 int64),(3 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Stats)
+### S4c Appeal #2 (inside 48h) (as payer) 2026-11-30T12:44:07Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   6277836
+HEIGHT:     1524450
+EVENTS:     [{"from":"g146cvn65k9nde99vfmnukpkknjjyldexe7dff8p","to":"g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw","coins":[{"denom":"ugnot","amount":1050000}]},{"from":"g146cvn65k9nde99vfmnukpkknjjyldexe7dff8p","to":"g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre","coins":[{"denom":"ugnot","amount":50000}]}]
+INFO:       
+TX HASH:    Ab4dlz2471ydx47z+JVll77YYX9My+0oqfNdf4qkAo4=
+### qeval GetInvoice(2) after appeal
+height: 0
+data: (struct{(2 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("Second barrel" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("refunded" string),("release" string),("Ale never arrived" string),(1796042582 int64),(1796647382 int64),(1796042589 int64),(1796647389 int64),(1796042630 int64),(1796042634 int64),(1796215434 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+payer AFTER S4 appeal (expect +1,050,000 vs before S4) balance: data: "8448900ugnot"
+creator AFTER S4 appeal (expect +50,000 vs before S4) balance: data: "3005300ugnot"
+judge AFTER S4 appeal (expect +0, lost bond) balance: data: "1886400ugnot"
+### qeval GetStats
+height: 0
+data: (struct{(3 int64),(0 int64),(0 int64),(2 int64),(1 int64),(0 int64),(0 int64),(1000000 int64),(0 int64),(1000000 int64),(1 int64),(3 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Stats)
+### S5a CreateInvoice #4 (0.5 GNOT) (as creator) 2026-11-30T12:44:17Z
+Enter password.
+(4 int64)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   6265959
+HEIGHT:     1524453
+STORAGE DELTA:  3711 bytes
+STORAGE FEE:    371100ugnot
+TOTAL TX COST:  381100ugnot
+EVENTS:     [{"bytes_delta":3711,"fee_delta":{"denom":"ugnot","amount":371100},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    7m359FKoSZHS53ulfrPXF2qI1KA4kCFw+EZUzC/exFw=
+### S5b CancelInvoice #4 (as creator) 2026-11-30T12:44:20Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   5449620
+HEIGHT:     1524454
+STORAGE DELTA:  42 bytes
+STORAGE FEE:    4200ugnot
+TOTAL TX COST:  14200ugnot
+EVENTS:     [{"bytes_delta":42,"fee_delta":{"denom":"ugnot","amount":4200},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    fftyh4gzuo39B7jc/AwSUWMBdh7Qvm/hqpuUlw0bG3A=
+### qeval GetInvoice(4) cancelled
+height: 0
+data: (struct{(4 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),( .uverse.address),( .uverse.address),(500000 int64),("Cancelled order" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("cancelled" string),( string),( string),(1796042657 int64),(1796647457 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+### S5c Pay #4 cancelled (expect reject) (as payer) 2026-11-30T12:44:26Z
+Enter password.
+GAS WANTED: 10000000
+GAS USED:   4539328
+HEIGHT:     0
+EVENTS:     []
+INFO:       vm.version=v1.8.0-rc.1, suggested gas-wanted (gas used + 5%): 4766295
+TX HASH:    
+--= Error =--
+Data: invoice not payable
+Msg Traces:
+    0  github.com/gnolang/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"invoice not payable", args:[]interface {}(nil)}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - VM panic: invoice not payable
+Stacktrace:
+panic: invoice not payable
+require at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:163
+checkPayable at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:286
+Pay at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:336
+
+
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:88
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1560
+    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1514
+... 30 more lines elided,events:[]
+--= /Error =--
+### S5e CreateInvoice #5 (1 GNOT) (as creator) 2026-11-30T12:44:28Z
+Enter password.
+(5 int64)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   6215197
+HEIGHT:     1524456
+STORAGE DELTA:  3700 bytes
+STORAGE FEE:    370000ugnot
+TOTAL TX COST:  380000ugnot
+EVENTS:     [{"bytes_delta":3700,"fee_delta":{"denom":"ugnot","amount":370000},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    SMQ+5k5L6c/CiuUUr87WZcd0/fM4t0jUDf7fcuJTXRo=
+### S5d RevokeAgent (as owner) 2026-11-30T12:44:32Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   4102349
+HEIGHT:     1524457
+EVENTS:     []
+INFO:       
+TX HASH:    lborAnCeTbNudkOhq+TzT07Wk2iwHMECk74p/ufThcY=
+### qeval GetAgent revoked
+height: 0
+data: (struct{("g1rhcndeklpwhde5xpwkpgkgkjppey8vyp8xkucl" .uverse.address),("g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d" .uverse.address),("buyer-bot" string),(2500000 int64),(2000000 int64),(1000000 int64),(1798634603 int64),(true bool),(1796042603 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Agent)
+### S5e PayAsAgent #5 (expect reject: agent revoked) (as agent) 2026-11-30T12:44:36Z
+Enter password.
+GAS WANTED: 10000000
+GAS USED:   3366661
+HEIGHT:     0
+EVENTS:     []
+INFO:       vm.version=v1.8.0-rc.1, suggested gas-wanted (gas used + 5%): 3534995
+TX HASH:    
+--= Error =--
+Data: agent revoked
+Msg Traces:
+    0  github.com/gnolang/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"agent revoked", args:[]interface {}(nil)}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - VM panic: agent revoked
+Stacktrace:
+panic: agent revoked
+require at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:163
+PayAsAgent at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:348
+
+
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:88
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1560
+    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1514
+    4  /usr/local/go/src/runtime/panic.go:783
+... 29 more lines elided,events:[]
+--= /Error =--
+owner BEFORE withdraw balance: data: "2723100ugnot"
+### S5f WithdrawAgent 1000000 (as owner) 2026-11-30T12:44:39Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   4811564
+HEIGHT:     1524459
+EVENTS:     [{"from":"g146cvn65k9nde99vfmnukpkknjjyldexe7dff8p","to":"g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d","coins":[{"denom":"ugnot","amount":1000000}]}]
+INFO:       
+TX HASH:    +8TtAQ4iWfLCrP8rw7spUR5hF9nhW3aRWbzCpdmzZ3I=
+### qeval GetAgent after withdraw
+height: 0
+data: (struct{("g1rhcndeklpwhde5xpwkpgkgkjppey8vyp8xkucl" .uverse.address),("g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d" .uverse.address),("buyer-bot" string),(2500000 int64),(1000000 int64),(1000000 int64),(1798634603 int64),(true bool),(1796042603 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Agent)
+owner AFTER withdraw (expect +1,000,000 net of gas) balance: data: "3713100ugnot"
+### qeval GetStats
+height: 0
+data: (struct{(5 int64),(0 int64),(0 int64),(2 int64),(1 int64),(1 int64),(0 int64),(0 int64),(0 int64),(0 int64),(1 int64),(3 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Stats)
+### NEG-setup Re-register buyer-bot (clean revoke, unspent 0) (as owner) 2026-11-30T12:45:11Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   4654831
+HEIGHT:     1524468
+STORAGE DELTA:  -7 bytes
+STORAGE REFUND: 700ugnot
+TOTAL TX COST:  9300ugnot
+EVENTS:     [{"bytes_delta":-7,"fee_refund":{"denom":"ugnot","amount":700},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay","refund_withheld":false}]
+INFO:       
+TX HASH:    xWlwycSyVfrqBSBHaJIO07+eXRNP3ihQmswBvK7V5nQ=
+### NEG-setup FundAgent 2 GNOT (as owner) 2026-11-30T12:45:17Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   5370155
+HEIGHT:     1524469
+STORAGE DELTA:  20 bytes
+STORAGE FEE:    2000ugnot
+TOTAL TX COST:  12000ugnot
+EVENTS:     [{"from":"g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d","to":"g146cvn65k9nde99vfmnukpkknjjyldexe7dff8p","coins":[{"denom":"ugnot","amount":2000000}]},{"bytes_delta":20,"fee_delta":{"denom":"ugnot","amount":2000},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    Ty9aWMjL/aVmZpqEbeqBOFtoXaMtfgGulnR7rahwlyI=
+### NEG-setup CreateInvoice #6 (1 GNOT) (as creator) 2026-11-30T12:45:20Z
+Enter password.
+(6 int64)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   6846658
+HEIGHT:     1524470
+STORAGE DELTA:  3726 bytes
+STORAGE FEE:    372600ugnot
+TOTAL TX COST:  382600ugnot
+EVENTS:     [{"bytes_delta":3726,"fee_delta":{"denom":"ugnot","amount":372600},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    OuMiEVmSeRBW0BjGf7+rkYLa/kziv3TAgKDOsKsDMFE=
+### NEG-setup PayAsAgent #6 (as agent) 2026-11-30T12:45:23Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   9121190
+HEIGHT:     1524471
+STORAGE DELTA:  3386 bytes
+STORAGE FEE:    338600ugnot
+TOTAL TX COST:  348600ugnot
+EVENTS:     [{"bytes_delta":3386,"fee_delta":{"denom":"ugnot","amount":338600},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    kU6Me4LC8F5RxHr+f+PQPLL4EXtPXHZR1dPe8OJjJgY=
+### NEG-setup ConfirmDelivery #6 (as owner) 2026-11-30T12:45:27Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   6762531
+HEIGHT:     1524472
+STORAGE DELTA:  4 bytes
+STORAGE FEE:    400ugnot
+TOTAL TX COST:  10400ugnot
+EVENTS:     [{"from":"g146cvn65k9nde99vfmnukpkknjjyldexe7dff8p","to":"g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre","coins":[{"denom":"ugnot","amount":1000000}]},{"bytes_delta":4,"fee_delta":{"denom":"ugnot","amount":400},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    aurr5So1OH+UUkYhAaxKkdmISb07zHd+bA5W3YgOh+E=
+### qeval GetAgent: Spent=1000000, Funded=2000000
+height: 0
+data: (struct{("g1rhcndeklpwhde5xpwkpgkgkjppey8vyp8xkucl" .uverse.address),("g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d" .uverse.address),("buyer-bot" string),(2500000 int64),(2000000 int64),(1000000 int64),(1798634714 int64),(false bool),(1796042714 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Agent)
+### qeval GetStats
+height: 0
+data: (struct{(6 int64),(0 int64),(0 int64),(3 int64),(1 int64),(1 int64),(0 int64),(1000000 int64),(0 int64),(1000000 int64),(1 int64),(4 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Stats)
+### NEG CreateInvoice #7 (2 GNOT) (as creator) 2026-11-30T12:45:34Z
+Enter password.
+(7 int64)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   6789222
+HEIGHT:     1524474
+STORAGE DELTA:  3692 bytes
+STORAGE FEE:    369200ugnot
+TOTAL TX COST:  379200ugnot
+EVENTS:     [{"bytes_delta":3692,"fee_delta":{"denom":"ugnot","amount":369200},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    Qf72Dc2NSRlNKTu10yuctLkmGcafpDrm/Pt/c5nsEnY=
+### NEG PayAsAgent #7 (expect: spend limit exceeded) (as agent) 2026-11-30T12:45:37Z
+Enter password.
+GAS WANTED: 10000000
+GAS USED:   5261465
+HEIGHT:     0
+EVENTS:     []
+INFO:       vm.version=v1.8.0-rc.1, suggested gas-wanted (gas used + 5%): 5524539
+TX HASH:    
+--= Error =--
+Data: spend limit exceeded
+Msg Traces:
+    0  github.com/gnolang/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"spend limit exceeded", args:[]interface {}(nil)}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - VM panic: spend limit exceeded
+Stacktrace:
+panic: spend limit exceeded
+require at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:163
+PayAsAgent at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:352
+
+
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:88
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1560
+    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1514
+    4  /usr/local/go/src/runtime/panic.go:783
+... 29 more lines elided,events:[]
+--= /Error =--
+### NEG CreateInvoice #8 (1.5 GNOT) (as creator) 2026-11-30T12:45:39Z
+Enter password.
+(8 int64)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   6788230
+HEIGHT:     1524476
+STORAGE DELTA:  3736 bytes
+STORAGE FEE:    373600ugnot
+TOTAL TX COST:  383600ugnot
+EVENTS:     [{"bytes_delta":3736,"fee_delta":{"denom":"ugnot","amount":373600},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    7krY+eWM5o0WTjx+i5CvXB0w03/j/NF3tL48HtYt7Sc=
+### NEG PayAsAgent #8 (expect: insufficient allowance) (as agent) 2026-11-30T12:45:44Z
+Enter password.
+GAS WANTED: 10000000
+GAS USED:   5264689
+HEIGHT:     0
+EVENTS:     []
+INFO:       vm.version=v1.8.0-rc.1, suggested gas-wanted (gas used + 5%): 5527924
+TX HASH:    
+--= Error =--
+Data: insufficient allowance
+Msg Traces:
+    0  github.com/gnolang/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"insufficient allowance", args:[]interface {}(nil)}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - VM panic: insufficient allowance
+Stacktrace:
+panic: insufficient allowance
+require at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:163
+PayAsAgent at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:353
+
+
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:88
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1560
+    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1514
+    4  /usr/local/go/src/runtime/panic.go:783
+... 29 more lines elided,events:[]
+--= /Error =--
+### qeval GetInvoice(7) still created
+height: 0
+data: (struct{(7 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),( .uverse.address),( .uverse.address),(2000000 int64),("Too big for limit" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("created" string),( string),( string),(1796042734 int64),(1796647534 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+### qeval GetInvoice(8) still created
+height: 0
+data: (struct{(8 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),( .uverse.address),( .uverse.address),(1500000 int64),("Too big for allowance" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("created" string),( string),( string),(1796042741 int64),(1796647541 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+### S7-setup CreateInvoice #9 (1 GNOT) (as creator) 2026-11-30T12:45:50Z
+Enter password.
+(9 int64)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   6736828
+HEIGHT:     1524479
+STORAGE DELTA:  3733 bytes
+STORAGE FEE:    373300ugnot
+TOTAL TX COST:  383300ugnot
+EVENTS:     [{"bytes_delta":3733,"fee_delta":{"denom":"ugnot","amount":373300},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    x2+dnAYkl1q6J/xsYikZrmMtjnnSx3EILduTkViWL10=
+### S7-setup Pay #9 (as payer) 2026-11-30T12:45:54Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   8937123
+HEIGHT:     1524480
+STORAGE DELTA:  3289 bytes
+STORAGE FEE:    328900ugnot
+TOTAL TX COST:  338900ugnot
+EVENTS:     [{"from":"g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw","to":"g146cvn65k9nde99vfmnukpkknjjyldexe7dff8p","coins":[{"denom":"ugnot","amount":1000000}]},{"bytes_delta":3289,"fee_delta":{"denom":"ugnot","amount":328900},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    8Jk2iVYLmjb0kXlcca2SifxqwOgPQMMmfm8uBl6jJiU=
+### S7-setup OpenDispute #9 (as payer) 2026-11-30T12:45:57Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   5982413
+HEIGHT:     1524481
+STORAGE DELTA:  49 bytes
+STORAGE FEE:    4900ugnot
+TOTAL TX COST:  14900ugnot
+EVENTS:     [{"bytes_delta":49,"fee_delta":{"denom":"ugnot","amount":4900},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    UiqbQGIXPc/nV/KNi0itn43nAwBix1eSE/+JrClxr3I=
+### S7-setup RuleDispute #9 refund + bond 100000 (as judge) 2026-11-30T12:46:01Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   6760176
+HEIGHT:     1524482
+STORAGE DELTA:  31 bytes
+STORAGE FEE:    3100ugnot
+TOTAL TX COST:  13100ugnot
+EVENTS:     [{"from":"g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w","to":"g146cvn65k9nde99vfmnukpkknjjyldexe7dff8p","coins":[{"denom":"ugnot","amount":100000}]},{"bytes_delta":31,"fee_delta":{"denom":"ugnot","amount":3100},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    KjyQRpLs5ohoZ5tG0wEVWk3XJbgm+1USy+LZy27YorQ=
+### qeval GetInvoice(9) ruled refund - CHECK JudgeBond=100000, AppealUntil=RuledAt+48h
+height: 0
+data: (struct{(9 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("S7 ruling executes" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("disputed" string),("refund" string),("Wrong goods delivered" string),(1796042751 int64),(1796647551 int64),(1796042755 int64),(1796647555 int64),(1796042758 int64),(1796042761 int64),(1796215561 int64),(100000 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+### NEG ExecuteRuling #9 TOO EARLY (expect: appeal window still open) (as judge) 2026-11-30T12:46:05Z
+Enter password.
+GAS WANTED: 10000000
+GAS USED:   4651735
+HEIGHT:     0
+EVENTS:     []
+INFO:       vm.version=v1.8.0-rc.1, suggested gas-wanted (gas used + 5%): 4884322
+TX HASH:    
+--= Error =--
+Data: appeal window still open
+Msg Traces:
+    0  github.com/gnolang/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"appeal window still open", args:[]interface {}(nil)}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - VM panic: appeal window still open
+Stacktrace:
+panic: appeal window still open
+require at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:163
+ExecuteRuling at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:455
+
+
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:88
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1560
+    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1514
+    4  /usr/local/go/src/runtime/panic.go:783
+... 29 more lines elided,events:[]
+--= /Error =--
+### qeval GetStats
+height: 0
+data: (struct{(9 int64),(0 int64),(1 int64),(3 int64),(1 int64),(1 int64),(1000000 int64),(1000000 int64),(100000 int64),(2100000 int64),(1 int64),(5 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Stats)
+judge after S7 ruling (bond locked 100000) balance: data: "1773300ugnot"
+### S8-setup CreateInvoice #10 (1 GNOT) (as creator) 2026-11-30T12:46:14Z
+Enter password.
+(10 int64)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   7370358
+HEIGHT:     1524486
+STORAGE DELTA:  3671 bytes
+STORAGE FEE:    367100ugnot
+TOTAL TX COST:  377100ugnot
+EVENTS:     [{"bytes_delta":3671,"fee_delta":{"denom":"ugnot","amount":367100},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    7wdILXzrjWjbNJjNDVT9ACeIFT/xnTUpV/Q+B1KbhmU=
+### S8-setup Pay #10 (leave paid) (as payer) 2026-11-30T12:46:17Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   9568667
+HEIGHT:     1524487
+STORAGE DELTA:  3283 bytes
+STORAGE FEE:    328300ugnot
+TOTAL TX COST:  338300ugnot
+EVENTS:     [{"from":"g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw","to":"g146cvn65k9nde99vfmnukpkknjjyldexe7dff8p","coins":[{"denom":"ugnot","amount":1000000}]},{"bytes_delta":3283,"fee_delta":{"denom":"ugnot","amount":328300},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    Uk5RdOCfdZYapSOjWkBiHShDlTZS/ULZw1iBduHn8DI=
+### qeval GetInvoice(10) paid - ReleaseAfter=PaidAt+7d
+height: 0
+data: (struct{(10 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("S8 claim release" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("paid" string),( string),( string),(1796042775 int64),(1796647575 int64),(1796042778 int64),(1796647578 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+### S9-setup CreateInvoice #11 (1 GNOT) (as creator) 2026-11-30T12:46:21Z
+Enter password.
+(11 int64)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   7311781
+HEIGHT:     1524488
+STORAGE DELTA:  3677 bytes
+STORAGE FEE:    367700ugnot
+TOTAL TX COST:  377700ugnot
+EVENTS:     [{"bytes_delta":3677,"fee_delta":{"denom":"ugnot","amount":367700},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    rrqqV9B1qj5n/Y6eulPceHx7FFDiX3HNaoVgpay+2mk=
+### S9-setup Pay #11 (as payer) 2026-11-30T12:46:24Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   9510152
+HEIGHT:     1524489
+STORAGE DELTA:  3289 bytes
+STORAGE FEE:    328900ugnot
+TOTAL TX COST:  338900ugnot
+EVENTS:     [{"from":"g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw","to":"g146cvn65k9nde99vfmnukpkknjjyldexe7dff8p","coins":[{"denom":"ugnot","amount":1000000}]},{"bytes_delta":3289,"fee_delta":{"denom":"ugnot","amount":328900},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    To9MdBVOV74juenx+CVwvZ0sr9H7bRH6qERepNMI+dY=
+### S9-setup OpenDispute #11 (judge never rules) (as payer) 2026-11-30T12:46:27Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   5982958
+HEIGHT:     1524491
+STORAGE DELTA:  53 bytes
+STORAGE FEE:    5300ugnot
+TOTAL TX COST:  15300ugnot
+EVENTS:     [{"bytes_delta":53,"fee_delta":{"denom":"ugnot","amount":5300},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    KSOwsQikOi4Vsq2UNTdRZ29EeN4wPCCEhVIEzooG6jg=
+### qeval GetInvoice(11) disputed, no ruling
+height: 0
+data: (struct{(11 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("S9 judge silence" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("disputed" string),( string),("No delivery, judge silent" string),(1796042781 int64),(1796647581 int64),(1796042785 int64),(1796647585 int64),(1796042792 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+### qeval GetStats
+height: 0
+data: (struct{(11 int64),(1 int64),(2 int64),(3 int64),(1 int64),(1 int64),(3000000 int64),(1000000 int64),(100000 int64),(4100000 int64),(1 int64),(7 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Stats)
+owner before 1h-expiry setup balance: data: "1681400ugnot"
+### EXP-setup CreateInvoice #12 expiryHours=1 (as creator) 2026-11-30T12:46:51Z
+Enter password.
+(12 int64)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   7311525
+HEIGHT:     1524497
+STORAGE DELTA:  3680 bytes
+STORAGE FEE:    368000ugnot
+TOTAL TX COST:  378000ugnot
+EVENTS:     [{"bytes_delta":3680,"fee_delta":{"denom":"ugnot","amount":368000},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    N/QqUz+zHydOA/Q/D3MyGXnn9qnS6eGK1/tI5jkFOaA=
+### qeval GetInvoice(12) - ExpiresAt=CreatedAt+3600
+height: 0
+data: (struct{(12 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),( .uverse.address),( .uverse.address),(1000000 int64),("Expires in one hour" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("created" string),( string),( string),(1796042812 int64),(1796046412 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+### create agent2 key (nobackup - mnemonic NOT printed)
+Enter a passphrase to encrypt your private key on disk: 
+Repeat the passphrase: 
+
+* agent2 (local) - addr: g1pg6pfpck6gghgf5yy38p66ek9j40er4ye07t2z pub: gpub1pgfj7ard9eg82cjtv4u4xetrwqer2dntxyfzxz3pqgagtt6t03n2cxsa4p0putazuwgt5pc0szqxrh3x6k9fra69q9rmx7ngtzp, path: <nil>
+1. agent2 (local) - addr: g1pg6pfpck6gghgf5yy38p66ek9j40er4ye07t2z pub: gpub1pgfj7ard9eg82cjtv4u4xetrwqer2dntxyfzxz3pqgagtt6t03n2cxsa4p0putazuwgt5pc0szqxrh3x6k9fra69q9rmx7ngtzp, path: <nil>
+Enter password.
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   1238000
+HEIGHT:     1524499
+EVENTS:     [{"from":"g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd","to":"g1pg6pfpck6gghgf5yy38p66ek9j40er4ye07t2z","coins":[{"denom":"ugnot","amount":1000000}]}]
+INFO:       
+TX HASH:    pFIUflsHaSPg13xaWdw2/OA1LFb2o6AAAWlqv1bCzy8=
+agent2 after funding balance: data: "1000000ugnot"
+### EXP-setup RegisterAgent agent2 short-lived-bot expiry 1h (as owner) 2026-11-30T12:47:06Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   4512368
+HEIGHT:     1524500
+STORAGE DELTA:  3358 bytes
+STORAGE FEE:    335800ugnot
+TOTAL TX COST:  345800ugnot
+EVENTS:     [{"bytes_delta":3358,"fee_delta":{"denom":"ugnot","amount":335800},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    UqVhHVLC14vHWDLQNh3efbHIDWmtfJ9Uvijk63vQYSI=
+### EXP-setup FundAgent agent2 1 GNOT (as owner) 2026-11-30T12:47:09Z
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   5586020
+HEIGHT:     1524501
+STORAGE DELTA:  36 bytes
+STORAGE FEE:    3600ugnot
+TOTAL TX COST:  13600ugnot
+EVENTS:     [{"from":"g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d","to":"g146cvn65k9nde99vfmnukpkknjjyldexe7dff8p","coins":[{"denom":"ugnot","amount":1000000}]},{"bytes_delta":36,"fee_delta":{"denom":"ugnot","amount":3600},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    FdYddgKrnZ0adpbhmRRAtSquUXE6rRiQxbzs6OBg8ZE=
+### EXP-setup CreateInvoice #13 (for post-expiry agent test) (as creator) 2026-11-30T12:47:13Z
+Enter password.
+(13 int64)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   7310807
+HEIGHT:     1524503
+STORAGE DELTA:  3740 bytes
+STORAGE FEE:    374000ugnot
+TOTAL TX COST:  384000ugnot
+EVENTS:     [{"bytes_delta":3740,"fee_delta":{"denom":"ugnot","amount":374000},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay"}]
+INFO:       
+TX HASH:    QbqsOiIvvFsrxxOgZtv3oapRJQ8F+za7B4A1QuMQWpY=
+### qeval GetAgent agent2 - Expiry=CreatedAt+3600
+height: 0
+data: (struct{("g1pg6pfpck6gghgf5yy38p66ek9j40er4ye07t2z" .uverse.address),("g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d" .uverse.address),("short-lived-bot" string),(2500000 int64),(1000000 int64),(0 int64),(1796046427 int64),(false bool),(1796042827 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Agent)
+### qeval GetStats
+height: 0
+data: (struct{(13 int64),(1 int64),(2 int64),(3 int64),(1 int64),(1 int64),(3000000 int64),(2000000 int64),(100000 int64),(5100000 int64),(2 int64),(7 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Stats)
+creator final balance: data: "184500ugnot"
+payer final balance: data: "4402600ugnot"
+judge final balance: data: "1773300ugnot"
+owner final balance: data: "322000ugnot"
+agent final balance: data: "309100ugnot"
+agent2 final balance: data: "1000000ugnot"
+alice final balance: data: "73720800ugnot"
+### qeval GetStats
+height: 0
+data: (struct{(13 int64),(1 int64),(2 int64),(3 int64),(1 int64),(1 int64),(3000000 int64),(2000000 int64),(100000 int64),(5100000 int64),(2 int64),(7 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Stats)
+### qeval ListInvoices(20)
+height: 0
+data: (slice[(struct{(13 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),( .uverse.address),( .uverse.address),(1000000 int64),("Agent expiry test invoice" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("created" string),( string),( string),(1796042837 int64),(1796647637 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice),(struct{(12 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),( .uverse.address),( .uverse.address),(1000000 int64),("Expires in one hour" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("created" string),( string),( string),(1796042812 int64),(1796046412 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice),(struct{(11 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("S9 judge silence" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("disputed" string),( string),("No delivery, judge silent" string),(1796042781 int64),(1796647581 int64),(1796042785 int64),(1796647585 int64),(1796042792 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice),(struct{(10 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("S8 claim release" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("paid" string),( string),( string),(1796042775 int64),(1796647575 int64),(1796042778 int64),(1796647578 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice),(struct{(9 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("S7 ruling executes" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("disputed" string),("refund" string),("Wrong goods delivered" string),(1796042751 int64),(1796647551 int64),(1796042755 int64),(1796647555 int64),(1796042758 int64),(1796042761 int64),(1796215561 int64),(100000 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice),(struct{(8 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),( .uverse.address),( .uverse.address),(1500000 int64),("Too big for allowance" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("created" string),( string),( string),(1796042741 int64),(1796647541 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice),(struct{(7 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),( .uverse.address),( .uverse.address),(2000000 int64),("Too big for limit" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("created" string),( string),( string),(1796042734 int64),(1796647534 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice),(struct{(6 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d" .uverse.address),("g1rhcndeklpwhde5xpwkpgkgkjppey8vyp8xkucl" .uverse.address),(1000000 int64),("Agent order 2" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("released" string),( string),( string),(1796042721 int64),(1796647521 int64),(1796042724 int64),(1796647524 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice),(struct{(5 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),( .uverse.address),( .uverse.address),(1000000 int64),("After revoke" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("created" string),( string),( string),(1796042669 int64),(1796647469 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice),(struct{(4 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),( .uverse.address),( .uverse.address),(500000 int64),("Cancelled order" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("cancelled" string),( string),( string),(1796042657 int64),(1796647457 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice),(struct{(3 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d" .uverse.address),("g1rhcndeklpwhde5xpwkpgkgkjppey8vyp8xkucl" .uverse.address),(1000000 int64),("Agent order - 2 kegs" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("released" string),( string),( string),(1796042610 int64),(1796647410 int64),(1796042613 int64),(1796647413 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice),(struct{(2 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("Second barrel" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("refunded" string),("release" string),("Ale never arrived" string),(1796042582 int64),(1796647382 int64),(1796042589 int64),(1796647389 int64),(1796042630 int64),(1796042634 int64),(1796215434 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice),(struct{(1 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000000 int64),("Barrel of ember ale - Winterfest order" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("released" string),( string),( string),(1796042562 int64),(1796647362 int64),(1796042566 int64),(1796647366 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)] []gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+Enter password.
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   934521
+HEIGHT:     1524510
+EVENTS:     [{"from":"g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd","to":"g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre","coins":[{"denom":"ugnot","amount":2000000}]}]
+INFO:       
+TX HASH:    dEf1RvYhOqgDsJCIFkygHatT7a63P386bXczGj8Vl9k=
+creator after top-up (for 7 Dec ClaimRelease) balance: data: "2184500ugnot"
