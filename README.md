@@ -4,7 +4,11 @@
 
 TavernPay is a Gno.land realm + Next.js dashboard for the **Gnome Tavern Hackathon** (DoraHacks, Gno.land — deadline 18 Dec 2026 08:00 WIB), built by **ModtDoctor Team**. It is a port of our QDay Aevum Pay invoice + agent-registry design (Solidity → Gno), with one thing Aevum Pay did not have: **on-chain escrow with a bonded judge**.
 
-> **Status — read this first:** the realm is **submitted to the Onyx testnet, parked awaiting pkg-approver enablement (inert policy)**. It is **NOT live yet**. The deploy transaction succeeded (see below), but Onyx runs the `"inert"` code-submission policy: an `addpkg` transaction only *stores* the package — it becomes callable only after a chain pkg-approver sends `MsgEnablePackage`. Until that happens, `qrender`/`qeval` return "package not found", gnoweb 404s, and no live flow can run. **Nothing in this repo claims otherwise.** The frontend currently serves demo data for exactly this reason (flip `TAVERNPAY_REALM_DEPLOYED=1` once the realm is enabled). See [DEPLOY.md](DEPLOY.md) §3–4 for the full proof and the enablement request.
+## Live demo
+
+🌐 **https://tavernpay-ten.vercel.app** — public Next.js dashboard, reads the live Onyx realm (no wallet needed to browse). Realm: `gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay` (live since 30 Nov 2026, height 1524336). Demo video: https://raw.githubusercontent.com/Ibnu3456787/tavernpay/main/demo/tavernpay-demo.mp4
+
+> **Status — read this first:** the realm is **✅ LIVE on the Onyx testnet since 30 Nov 2026 ~19:45 WIB**. The first submission (height 1523944, 3.5M ugnot deposit ceiling) parked under Onyx's `"inert"` policy because the storage deposit (~4.82M ugnot) exceeded the declared ceiling — gpao had already PASSED it, but the enable failed on the deposit. Re-submitted with the default 100,000,000 ugnot ceiling (tx `vxSg/DX70KWzCJ+Ax/aIgr5mOnfQek0RuEDmA+JrAu0=`, height **1524336**); gpao auto-enabled it within ~2 min. `qpkgmeta_json` status `live`, `GetStats()` answers, gnoweb serves the realm. Live flows ran on-chain 30 Nov ~19:41–19:47 WIB and the 1-hour expiry rejections 20:48 WIB — every tx hash in [`docs/ONCHAIN-EVIDENCE.md`](docs/ONCHAIN-EVIDENCE.md) §A–B.12, copied from terminal output, never invented. The public dashboard runs with `TAVERNPAY_REALM_DEPLOYED=1` and reads the chain.
 
 ## What it does
 
@@ -21,7 +25,7 @@ TavernPay is a Gno.land realm + Next.js dashboard for the **Gnome Tavern Hackath
 | Technical 40% | Two mechanisms (escrow + agent payments), 16/16 `gno test` + 19/19 local live flows, invariants asserted | Deep escrow, 0 live bets, no public repo, no video |
 | User appeal 20% | Invoices — a story everyone understands; polished dashboard, read-only without a wallet | Betting among friends; gnoweb markdown |
 | Creativity 20% | AI agents paying invoices autonomously, on-chain, with revocable limits — new on Gno | Tavern theme fits, mechanism is betting |
-| Docs/demo 20% | Public MIT repo, architecture + evidence docs, filmed multi-wallet demo (planned in [`demo/DEMO-SCRIPT.md`](demo/DEMO-SCRIPT.md)) | No video, no repo, submission "(pending)" |
+| Docs/demo 20% | Public MIT repo, architecture + evidence docs, filmed multi-wallet demo (122s, real testnet flows on camera — [video](https://raw.githubusercontent.com/Ibnu3456787/tavernpay/main/demo/tavernpay-demo.mp4)), shot per [`demo/DEMO-SCRIPT.md`](demo/DEMO-SCRIPT.md) | No video, no repo, submission "(pending)" |
 
 Full competitor research: [`../COMPETITORS.md`](../COMPETITORS.md). Full realm spec: [`docs/DESIGN-tavernpay.md`](docs/DESIGN-tavernpay.md). Mechanism deep-dive: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
@@ -71,14 +75,16 @@ Key numbers (from [`docs/DESIGN-tavernpay.md`](docs/DESIGN-tavernpay.md) §2): r
 |---|---|
 | Network | Onyx testnet (`onyx-1`), RPC `https://rpc.onyx.testnets.gno.land:443` |
 | Realm path | `gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay` |
-| Deploy tx | `yWWl0f8nOzt62REJV4pa1PnOmP1jMP84EE96rJ/KYF8=` (hex `c965a5d1ff273b3b7ad91109578a5ad4f9ce98fd6330ff38104f7aac9fca605f`) |
-| Deploy height | **1523944** (30 Nov 2026) |
+| Deploy tx | `yWWl0f8nOzt62REJV4pa1PnOmP1jMP84EE96rJ/KYF8=` (hex `c965a5d1ff273b3b7ad91109578a5ad4f9ce98fd6330ff38104f7aac9fca605f`) — first submission, parked (deposit ceiling too low) |
 | Deploy gas used | 38,346,702 · fee 200,000 ugnot · max-deposit ceiling 3,500,000 ugnot (expected deposit ≈ 2,803,000 ugnot at enable time) |
-| **Status** | **Submitted to Onyx testnet, parked awaiting pkg-approver enablement (inert policy)** — `qrender`/`qeval` return "package not found", gnoweb 404s, no storage deposit charged yet |
-| Enablement | Only a `Params.PkgApprovers` address can enable it (`MsgEnablePackage`, height 1523944). Request channel: most likely Gno.land Discord `#gnome-tavern-hackathon`. Do **not** re-submit `addpkg` — it would only re-park. |
-| View (once enabled) | https://onyx.testnets.gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay |
+| **Live submission tx** | `vxSg/DX70KWzCJ+Ax/aIgr5mOnfQek0RuEDmA+JrAu0=` (re-submit with default 100,000,000 ugnot ceiling; actual deposit charged ≈ 4,819,200 ugnot) |
+| **Live submission height** | **1524336** (30 Nov 2026 ~19:45 WIB) — gpao auto-enabled within ~2 min |
+| **Status** | **✅ LIVE** — `qpkgmeta_json` status `live`, `GetStats()` answers, gnoweb serves the realm |
+| View | https://onyx.testnets.gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay |
 
-Local proof (what *is* verified today): `gno fmt` clean · `gno lint` clean · `gno test` **16/16 pass** · local `gnodev` loop **19/19 flows pass**, including the solvency invariant live (`RealmBalance 1,100,000 = escrow 1,000,000 + allowance 0 + bond 100,000`). Full log: [`realm/LOCAL-VERIFY.md`](realm/LOCAL-VERIFY.md). Live testnet flows are **not yet run** — the evidence tables in [`docs/ONCHAIN-EVIDENCE.md`](docs/ONCHAIN-EVIDENCE.md) are deliberately empty, marked "pending enablement".
+Live state (after all flows + the 30 Nov 20:48 expiry checks, [`docs/ONCHAIN-EVIDENCE.md`](docs/ONCHAIN-EVIDENCE.md) §B.11–B.12): `GetStats()` → InvoiceCount **15** / Paid **1** (#10) / Disputed **3** / Released **4** (#1, #3, #6, #15) / Refunded **1** (#2) / Cancelled **1** (#4) / EscrowTotal **4,000,000** / AllowanceTotal **1,000,000** / BondTotal **200,000** / RealmBalance **5,200,000** — solvency ✅ (4,000,000 + 1,000,000 + 200,000 = 5,200,000). Time-locked follow-ups remain: `ExecuteRuling` #9/#14 (2 Dec), `ClaimRelease` #10 / `ResolveExpiredDispute` #11 (7 Dec) — see [`demo/FOLLOWUPS.md`](demo/FOLLOWUPS.md).
+
+Local proof: `gno fmt` clean · `gno lint` clean · `gno test` **16/16 pass** · local `gnodev` loop **19/19 flows pass**, including the solvency invariant live (`RealmBalance 1,100,000 = escrow 1,000,000 + allowance 0 + bond 100,000`). Full log: [`realm/LOCAL-VERIFY.md`](realm/LOCAL-VERIFY.md). Live testnet flows **have run** — the evidence tables in [`docs/ONCHAIN-EVIDENCE.md`](docs/ONCHAIN-EVIDENCE.md) §B are filled with real tx hashes.
 
 ## Repo layout
 
@@ -138,7 +144,7 @@ npm run build        # next build — green
 npm run dev          # http://localhost:3000
 ```
 
-Until the realm is enabled, every API route serves the mock layer (`src/lib/mock.ts`) and the UI shows a "Demo data" banner. Flip `TAVERNPAY_REALM_DEPLOYED=1` once the realm is enabled and the same pages read the chain — no code change. Reads go through server-side `vm/qeval_json` (the browser never touches the RPC); writes go through the Adena extension. **Adena writes are implemented but not yet tested against a live extension** — the demo-video path is `gnokey` CLI until Adena is proven live.
+The realm is live, and the public demo runs with `TAVERNPAY_REALM_DEPLOYED=1` so the same pages read the chain — no code change. Without that flag, every API route serves the mock layer (`src/lib/mock.ts`) and the UI shows a "Demo data" banner (useful for local development without testnet access). Reads go through server-side `vm/qeval_json` (the browser never touches the RPC); writes go through the Adena extension. **Adena writes are implemented but not yet tested against a live extension** — the demo-video path is `gnokey` CLI until Adena is proven live.
 
 > **Known mismatches — FIXED 30 Nov 2026 ~19:xx WIB (frontend + docs fix pass):**
 > 1. `web/CONTRACT.md` was a pre-design DRAFT and `web/src/lib/gno.ts` called its names. Reconciled: CONTRACT.md is now FINAL (real API), `gno.ts` calls `GetStats` / `ListInvoices(limit)` / `ListReceipts(limit)` / `GetInvoice(id)` / `GetAgent(addr)` with Amino decoding via vendored `@gnojs/amino`, `adena.ts` + `demo-cli.ts` use `ConfirmDelivery` / `OpenDispute` / `RuleDispute` (with the judge bond) / `CancelInvoice`, and `CreateInvoice` takes `(amount, memo, judge, expiryHours)` with no payee arg. Verified: `tsc --noEmit` clean, prod build green.
@@ -146,11 +152,11 @@ Until the realm is enabled, every API route serves the mock layer (`src/lib/mock
 
 ## Demo video
 
-🎥 **Not yet recorded — pending realm enablement.** The shoot plan is ready to run the hour the realm goes live: [`demo/DEMO-SCRIPT.md`](demo/DEMO-SCRIPT.md) (multi-wallet: human pay → agent pay → dispute → appeal/slash → ruling → refund/cancel/revoke, exact `gnokey` command per step, narration lines, shot list). Placeholder link — replaced on recording: `https://example.com/tavernpay-demo` *(TODO: real video link)*.
+🎥 **Done — 122.15s, 1280×720, 2.4 MB** ([watch](https://raw.githubusercontent.com/Ibnu3456787/tavernpay/main/demo/tavernpay-demo.mp4), also at [`demo/tavernpay-demo.mp4`](demo/tavernpay-demo.mp4)). Scenes 1–6, English TTS narration, real testnet flows on camera — including a fresh invoice #15 executed live (create `dPMna7Ba…`, pay `vbuD9kta…`, confirm `MYyxPoNB…`, heights 1524679–1524683 → released). Shot per [`demo/DEMO-SCRIPT.md`](demo/DEMO-SCRIPT.md) (multi-wallet: human pay → agent pay → dispute → appeal/slash → ruling → refund/cancel/revoke, exact `gnokey` command per step, narration lines, shot list). A v2 cut with the time-locked follow-up scenes (expiry rejections §B.12, `ExecuteRuling` 2 Dec, `ClaimRelease`/`ResolveExpiredDispute` 7 Dec) is scheduled for 8 Dec — see [`demo/FOLLOWUPS.md`](demo/FOLLOWUPS.md) §5.
 
 ## DoraHacks
 
-Build page: *(TODO — add link once submitted on DoraHacks)*. Hackathon: Gnome Tavern Hackathon, DoraHacks — submit deadline **18 Dec 2026 08:00 WIB**.
+Build page: **https://dorahacks.io/build/52721** (submitted 30 Nov 2026, Under Review). Hackathon: Gnome Tavern Hackathon, DoraHacks — submit deadline **18 Dec 2026 08:00 WIB**.
 
 ## Testnet only — no real money
 
