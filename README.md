@@ -91,7 +91,7 @@ Local proof: `gno fmt` clean · `gno lint` clean · `gno test` **16/16 pass** ·
 ```
 tavernpay/
 ├── README.md                 # this file
-├── DEPLOY.md                 # deploy record + parked status + enablement request
+├── DEPLOY.md                 # deploy record — realm LIVE since 30 Nov, parked-episode history + enablement research (superseded)
 ├── STATUS.md                 # build timeline
 ├── REPO-CHECKLIST.md         # pre-push checklist
 ├── LICENSE                   # MIT — ModtDoctor Team
