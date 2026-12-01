@@ -1,0 +1,10 @@
+Enter password.
+
+OK!
+GAS WANTED: 100000000
+GAS USED:   49567711
+HEIGHT:     1548321
+EVENTS:     []
+INFO:       
+TX HASH:    A3X0IybhAuivAP6RpiL/vt1wCUhUH9We49YjnUItXP4=
+PKGPATH:    gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay2

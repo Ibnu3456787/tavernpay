@@ -1,0 +1,53 @@
+Enter password.
+GAS WANTED: 10000000
+GAS USED:   3793737
+HEIGHT:     0
+EVENTS:     []
+INFO:       vm.version=v1.8.0-rc.1, suggested gas-wanted (gas used + 5%): 3983424
+TX HASH:    
+--= Error =--
+Data: agent expired
+Msg Traces:
+    0  github.com/gnolang/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"agent expired", args:[]interface {}(nil)}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - VM panic: agent expired
+Stacktrace:
+panic: agent expired
+require at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:163
+PayAsAgent at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay/tavernpay.gno:349
+
+
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:88
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1560
+    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1514
+    4  /usr/local/go/src/runtime/panic.go:783
+... 29 more lines elided,events:[]
+--= /Error =--
+height: 0
+data: (struct{(13 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),( .uverse.address),( .uverse.address),(1000000 int64),("Agent expiry test invoice" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("created" string),( string),( string),(1796042837 int64),(1796647637 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Invoice)
+height: 0
+data: (struct{(15 int64),(1 int64),(3 int64),(4 int64),(1 int64),(1 int64),(4000000 int64),(2000000 int64),(200000 int64),(6200000 int64),(2 int64),(9 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Stats)
+Log: --= Error =--
+Data: &errors.errorString{s:"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay:0:0: name g1pg6pfpck6gghgf5yy38p66ek9j40er4ye07t2z not declared:\n--- preprocess stack ---\nstack 0: package gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay:0:0\n------------------------"}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - VM panic: gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay:0:0: name g1pg6pfpck6gghgf5yy38p66ek9j40er4ye07t2z not declared:
+--- preprocess stack ---
+stack 0: package gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay:0:0
+------------------------
+Stacktrace:
+
+
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:93
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1571
+    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1520
+    4  /usr/local/go/src/runtime/panic.go:783
+... 29 more lines elided
+gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay:0:0: name g1pg6pfpck6gghgf5yy38p66ek9j40er4ye07t2z not declared:
+--- preprocess stack ---
+stack 0: package gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay:0:0
+------------------------

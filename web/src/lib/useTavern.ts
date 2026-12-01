@@ -10,6 +10,7 @@ import type {
   ApiEnvelope,
   EscrowSummary,
   Invoice,
+  V2Showcase,
 } from "./types";
 
 async function getJson<T>(path: string): Promise<ApiEnvelope<T>> {
@@ -68,6 +69,8 @@ export const useInvoice = (id: number) =>
 export const useAgents = () => useEnvelope<Agent[]>("/api/agents");
 export const useActivity = () => useEnvelope<ActivityEvent[]>("/api/activity");
 export const useEscrow = () => useEnvelope<EscrowSummary>("/api/escrow");
+export const useV2Showcase = () =>
+  useEnvelope<V2Showcase | null>("/api/v2");
 
 export interface ChainStatus {
   chainOk: boolean;

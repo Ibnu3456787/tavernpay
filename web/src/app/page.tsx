@@ -75,6 +75,22 @@ export default function HomePage() {
           <StatCard label="Active agents" value={loading ? "…" : String(activeAgents)} hint="paying autonomously, within limits" />
         </section>
 
+        <section className="card">
+          <h2>⚖️ New in TavernPay v2: partial dispute rulings</h2>
+          <p className="sub">
+            A bonded judge can now split escrow by basis points — 70/30 instead of
+            all-or-nothing — with a pre-agreed appeal judge who can overturn the
+            split. V1 remains live; v2 runs beside it on Onyx with a real 70/30
+            invoice already ruled on-chain.
+          </p>
+          <div className="row mt">
+            <Link href="/v2" className="btn small">
+              See the live v2 ruling →
+            </Link>
+            <span className="small muted">7000/3000 bps · zero-dust split · appeal judge included</span>
+          </div>
+        </section>
+
         <section className="grid two">
           <div className="card">
             <h2>How the tavern works</h2>

@@ -82,6 +82,59 @@ export interface EscrowSummary {
   refundedTotalUgnot: string;
 }
 
+export interface V2Stats {
+  invoiceCount: number;
+  paidCount: number;
+  disputedCount: number;
+  releasedCount: number;
+  refundedCount: number;
+  settledCount: number;
+  cancelledCount: number;
+  escrowTotalUgnot: string;
+  allowanceTotalUgnot: string;
+  bondTotalUgnot: string;
+  realmBalanceUgnot: string;
+  agentCount: number;
+  receiptCount: number;
+}
+
+export interface V2Invoice {
+  id: number;
+  creator: string;
+  payer: string | null;
+  agent: string | null;
+  amountUgnot: string;
+  memo: string;
+  judge: string;
+  appealJudge: string;
+  status: string;
+  ruling: string;
+  buyerBps: number;
+  sellerBps: number;
+  reason: string;
+  createdAt: number;
+  expiresAt: number;
+  paidAt: number;
+  disputedAt: number;
+  ruledAt: number;
+  appealUntil: number;
+  judgeBondUgnot: string;
+  appealOpened: boolean;
+  appealRuled: boolean;
+  appealBuyerBps: number;
+  appealSellerBps: number;
+  appealExecuteAt: number;
+  appealJudgeBondUgnot: string;
+  settledBuyerUgnot: string;
+  settledSellerUgnot: string;
+  settledJudgeFeeUgnot: string;
+}
+
+export interface V2Showcase {
+  stats: V2Stats;
+  invoice: V2Invoice | null;
+}
+
 export type DataSource = "live" | "mock";
 
 export interface ApiEnvelope<T> {

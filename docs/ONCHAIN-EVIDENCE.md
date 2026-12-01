@@ -158,16 +158,19 @@ Negative-check setup (agent re-registered after the Scene 5 revoke, clean revoke
 | Open invoices left `created` (unpaid, expire 168 h after creation unless noted) | #5 (1 GNOT, "After revoke"), #7 (2 GNOT), #8 (1.5 GNOT), #13 (1 GNOT, agent-expiry test) — all expire ~7 Dec 19:46 WIB; #12 (1 GNOT, 1 h expiry — see §B.12) |
 | List-cap note (fixer follow-up #3) | `ListInvoices` / `ListReceipts` cap at 100 entries, so escrow released/refunded totals computed from list endpoints are exact only while the realm holds ≤100 invoices. Fine for this demo (13 invoices); `GetStats()` totals are authoritative and do not depend on the list cap. |
 
-### B.12 1-hour expiry checks — SETUP DONE 30 Nov, execution pending (run lasted <1 h)
+### B.12 1-hour expiry checks — ✅ EXECUTED Mon 30 Nov 2026 20:48 WIB (both rejections as expected)
 
 | Step | Tx hash | Height | Before → after state |
 |---|---|---|---|
 | Create invoice #12 (1 GNOT, `expiryHours=1`) | `N/QqUz+zHydOA/Q/D3MyGXnn9qnS6eGK1/tI5jkFOaA=` | 1524497 | status `created`; `CreatedAt=1796042812`, `ExpiresAt=1796046412` |
-| Pay #12 — **after expiry** | *pending* | — | **Earliest: Mon 30 Nov 2026 20:46:52 WIB** (`ExpiresAt=1796046412`). Expected rejection: `invoice expired` |
+| Pay #12 — **after expiry** (payer, `-send 1000000ugnot`, 20:48:04–20:48:08 WIB, epoch 1796046484) | — (rejected, HEIGHT 0, no hash) | 0 | **REJECTED `panic: invoice expired`** (`require` at `tavernpay.gno:163`, via `checkPayable:287` → `Pay:336`); gas used 5,116,006 (simulated, never charged — nothing landed). #12 stays `created`; `GetStats()` unchanged `(15,1,3,4,1,1,4000000,2000000,200000,6200000,2,9)` |
 | RegisterAgent `short-lived-bot` (agent2 `g1pg6pfpck6gghgf5yy38p66ek9j40er4ye07t2z`, limit 2.5 GNOT, `expiryHours=1`) | `UqVhHVLC14vHWDLQNh3efbHIDWmtfJ9Uvijk63vQYSI=` | 1524500 | AgentCount 1 → 2; `Expiry=1796046427`, `Revoked=false` |
 | FundAgent agent2 (1 GNOT) | `FdYddgKrnZ0adpbhmRRAtSquUXE6rRiQxbzs6OBg8ZE=` | 1524501 | `Funded` 0 → 1,000,000; allowanceTotal 1,000,000 → 2,000,000 |
 | Create invoice #13 (1 GNOT, 168 h, for the post-expiry agent test) | `QbqsOiIvvFsrxxOgZtv3oapRJQ8F+za7B4A1QuMQWpY=` | 1524503 | status `created` |
-| PayAsAgent #13 (agent2) — **after agent expiry** | *pending* | — | **Earliest: Mon 30 Nov 2026 20:47:07 WIB** (`Expiry=1796046427`). Expected rejection: `agent expired` |
+| PayAsAgent #13 (agent2) — **after agent expiry** (20:48:28–20:48:32 WIB, epoch 1796046508) | — (rejected, HEIGHT 0, no hash) | 0 | **REJECTED `panic: agent expired`** (`require` at `tavernpay.gno:163` → `PayAsAgent:349`); gas used 3,793,737 (simulated, never charged). #13 stays `created`; `GetStats()` unchanged `(15,1,3,4,1,1,4000000,2000000,200000,6200000,2,9)`; `ListAgents` confirms `short-lived-bot` still `Funded=1,000,000`, `Spent=0`, `Expiry=1796046427`, `Revoked=false` |
+| WithdrawAgent agent2 1,000,000 (owner, post-test cleanup per FOLLOWUPS.md §0) — 20:49:05–20:49:11 WIB | `2s3BP3dbFrvpcujzOTKoOeRY9Z3ssJf3gwNLW0gD2Uc=` | 1525546 | `short-lived-bot` Funded 1,000,000 → 0; allowanceTotal 2,000,000 → 1,000,000; RealmBalance 6,200,000 → 5,200,000; solvency ✅ 4,000,000 + 1,000,000 + 200,000 = 5,200,000. agent2's 1,000,000 ugnot gas money stays in the agent2 key (untouched) |
+
+Run notes: both calls ran ~1 min after their earliest instants (the wait timer overshot to 20:47:55 WIB) — still valid, both expiries had passed. Terminal logs: `demo/b12-pay12-terminal.txt`, `demo/b12-payagent13-terminal.txt`, `demo/b12-withdraw-agent2-terminal.txt` (full panic output + verification queries). Dashboard screenshots (prod server restarted for the shoot — it had stopped since the 19:41 verify; `TAVERNPAY_REALM_DEPLOYED=1 npx next start -p 3000`): `web/live-verify/invoice-12-b12-desktop.png` + `-mobile.png`, `invoice-13-b12-desktop.png` + `-mobile.png` — all 0 console/page/request errors. First #12 shot caught skeleton placeholders (client fetch still in flight) and was re-shot after waiting for the invoice content. Display note: the dashboard labels #12 **EXPIRED** (derived from `expiresAt` passing) while the on-chain status stays `created` — the realm has no expiry sweep; expiry is enforced at `Pay` time, which is exactly what the rejection proves. #13 renders `CREATED ⏳ 6d 22h left`, payer "— not paid yet".
 
 Note: agent2's key was created with `gnokey add agent2 -nobackup` — its mnemonic was never printed or stored anywhere (key lives only in the gnokey keybase under the throwaway password). It holds 1,000,000 ugnot of gas money; its 1,000,000 ugnot allowance can be withdrawn by owner after the expiry test.
 
@@ -187,8 +190,8 @@ Filmed live for the demo video (raw log `demo/video-shoot-15-log.txt`). Same 1 G
 
 | Follow-up | Earliest execution | Action (gnokey) |
 |---|---|---|
-| 1 h expiry — invoice #12 | **Mon 30 Nov 2026 20:46:52 WIB** | `Pay #12 -send 1000000ugnot` (payer) → expect `invoice expired` |
-| 1 h expiry — agent2 / #13 | **Mon 30 Nov 2026 20:47:07 WIB** | `PayAsAgent #13` (agent2) → expect `agent expired` |
+| 1 h expiry — invoice #12 | **Mon 30 Nov 2026 20:46:52 WIB** | `Pay #12 -send 1000000ugnot` (payer) → expect `invoice expired` | ✅ DONE 20:48:04 WIB — rejected `invoice expired`, #12 stays `created` (§B.12) |
+| 1 h expiry — agent2 / #13 | **Mon 30 Nov 2026 20:47:07 WIB** | `PayAsAgent #13` (agent2) → expect `agent expired` | ✅ DONE 20:48:28 WIB — rejected `agent expired`, #13 stays `created`; allowance withdrawn after (§B.12) |
 | S7 — ExecuteRuling #9 | **Wed 2 Dec 2026 19:46:01 WIB** | `ExecuteRuling #9` (any key) → expect `refunded`; payer +990,000; judge +110,000 |
 | B.3 — ExecuteRuling #14 | **Wed 2 Dec 2026 19:50:16 WIB** | `ExecuteRuling #14` (any key) → expect `released`; payee +990,000; judge +110,000 |
 | S8 — ClaimRelease #10 | **Mon 7 Dec 2026 19:46:18 WIB** | `ClaimRelease #10` (creator/payee) → expect `released`; creator +1,000,000 |

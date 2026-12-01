@@ -38,7 +38,13 @@
 // Number where the frontend type needs a number (ids, unix timestamps) and
 // keep ugnot amounts as strings.
 
-import { CHAIN_ID, REALM_DEPLOYED, REALM_PATH, RPC_URL } from "./config";
+import {
+  CHAIN_ID,
+  REALM_DEPLOYED,
+  REALM_PATH,
+  REALM_V2_PATH,
+  RPC_URL,
+} from "./config";
 import {
   mockActivity,
   mockAgents,
@@ -53,6 +59,9 @@ import type {
   EscrowSummary,
   Invoice,
   InvoiceStatus,
+  V2Invoice,
+  V2Showcase,
+  V2Stats,
 } from "./types";
 import { formatGnot, shortAddr } from "./format";
 import { decodeN } from "./amino/primitives";
@@ -111,11 +120,14 @@ function responseData(json: unknown): string | null {
  * result, or null on any failure (network, non-200, chain error, expression
  * panic — e.g. GetInvoice of a missing id — or no result). Never throws.
  */
-async function qevalTyped(expr: string): Promise<AminoTypedValue | null> {
+async function qevalTyped(
+  expr: string,
+  realmPath: string = REALM_PATH,
+): Promise<AminoTypedValue | null> {
   try {
     const res = await abciQuery(
       "vm/qeval_json",
-      Buffer.from(`${REALM_PATH}.${expr}`, "utf8").toString("base64"),
+      Buffer.from(`${realmPath}.${expr}`, "utf8").toString("base64"),
     );
     if (!res.ok) return null;
     const dataB64 = responseData(await res.json());
@@ -243,15 +255,21 @@ async function aminoPlain(
  * null on any failure. Never throws. (Kept as the public low-level entry
  * point; the typed getters below are what pages use.)
  */
-export async function qevalJson(expr: string): Promise<unknown> {
-  const tv = await qevalTyped(expr);
+export async function qevalJson(
+  expr: string,
+  realmPath: string = REALM_PATH,
+): Promise<unknown> {
+  const tv = await qevalTyped(expr, realmPath);
   if (tv === null) return null;
   return aminoPlain(tv);
 }
 
 /** Internal alias: same as qevalJson. */
-async function qeval(expr: string): Promise<unknown> {
-  return qevalJson(expr);
+async function qeval(
+  expr: string,
+  realmPath: string = REALM_PATH,
+): Promise<unknown> {
+  return qevalJson(expr, realmPath);
 }
 
 /* ------------------------------------------------------------------ */
@@ -502,4 +520,88 @@ export async function getEscrow(): Promise<ApiEnvelope<EscrowSummary>> {
     };
   }
   return unreachable(mockEscrow());
+}
+
+/* ------------------------------------------------------------------ */
+/* TavernPay v2 showcase (partial rulings)                             */
+/* ------------------------------------------------------------------ */
+
+// V2 Stats: InvoiceCount, PaidCount, DisputedCount, ReleasedCount,
+// RefundedCount, SettledCount, CancelledCount, EscrowTotal,
+// AllowanceTotal, BondTotal, RealmBalance, AgentCount, ReceiptCount.
+function mapV2Stats(f: unknown[]): V2Stats {
+  return {
+    invoiceCount: toNum(f[0]),
+    paidCount: toNum(f[1]),
+    disputedCount: toNum(f[2]),
+    releasedCount: toNum(f[3]),
+    refundedCount: toNum(f[4]),
+    settledCount: toNum(f[5]),
+    cancelledCount: toNum(f[6]),
+    escrowTotalUgnot: toStr(f[7]),
+    allowanceTotalUgnot: toStr(f[8]),
+    bondTotalUgnot: toStr(f[9]),
+    realmBalanceUgnot: toStr(f[10]),
+    agentCount: toNum(f[11]),
+    receiptCount: toNum(f[12]),
+  };
+}
+
+// V2 Invoice field order mirrors realm-v2/tavernpay2.gno.
+function mapV2Invoice(f: unknown[]): V2Invoice {
+  return {
+    id: toNum(f[0]),
+    creator: String(f[1] ?? ""),
+    payer: String(f[2] ?? "") || null,
+    agent: String(f[3] ?? "") || null,
+    amountUgnot: toStr(f[4]),
+    memo: String(f[5] ?? ""),
+    judge: String(f[6] ?? ""),
+    appealJudge: String(f[7] ?? ""),
+    status: String(f[8] ?? ""),
+    ruling: String(f[9] ?? ""),
+    buyerBps: toNum(f[10]),
+    sellerBps: toNum(f[11]),
+    reason: String(f[12] ?? ""),
+    createdAt: toNum(f[13]),
+    expiresAt: toNum(f[14]),
+    paidAt: toNum(f[15]),
+    disputedAt: toNum(f[17]),
+    ruledAt: toNum(f[18]),
+    appealUntil: toNum(f[19]),
+    judgeBondUgnot: toStr(f[20]),
+    appealOpened: f[21] === true,
+    appealRuled: f[25] === true,
+    appealBuyerBps: toNum(f[26]),
+    appealSellerBps: toNum(f[27]),
+    appealExecuteAt: toNum(f[29]),
+    appealJudgeBondUgnot: toStr(f[30]),
+    settledBuyerUgnot: toStr(f[31]),
+    settledSellerUgnot: toStr(f[32]),
+    settledJudgeFeeUgnot: toStr(f[33]),
+  };
+}
+
+export async function getV2Showcase(): Promise<ApiEnvelope<V2Showcase | null>> {
+  const [statsPlain, invoicePlain] = await Promise.all([
+    qeval("GetStats()", REALM_V2_PATH),
+    qeval("GetInvoice(1)", REALM_V2_PATH),
+  ]);
+  if (Array.isArray(statsPlain)) {
+    return {
+      source: "live",
+      data: {
+        stats: mapV2Stats(statsPlain),
+        invoice: Array.isArray(invoicePlain)
+          ? mapV2Invoice(invoicePlain)
+          : null,
+      },
+    };
+  }
+  return {
+    source: "mock",
+    notice:
+      "The TavernPay v2 realm is deployed, but the Onyx RPC did not answer this read. The recorded transaction evidence on this page is still shown.",
+    data: null,
+  };
 }

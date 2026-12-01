@@ -9,6 +9,7 @@ const NAV = [
   { href: "/invoices", label: "Invoices" },
   { href: "/agents", label: "Agents" },
   { href: "/activity", label: "Activity" },
+  { href: "/v2", label: "V2 rulings" },
 ];
 
 export function Header() {

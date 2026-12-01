@@ -1,0 +1,121 @@
+=== BEFORE BALANCES ===
+--- g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre
+height: 0
+data: "2420000ugnot"
+--- g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw
+height: 0
+data: "1699700ugnot"
+--- g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w
+height: 0
+data: "1660200ugnot"
+--- g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d
+height: 0
+data: "1312000ugnot"
+=== CREATE INVOICE ===
+Enter password.
+(1 int64)
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   5041862
+HEIGHT:     1548342
+STORAGE DELTA:  3459 bytes
+STORAGE FEE:    345900ugnot
+TOTAL TX COST:  355900ugnot
+EVENTS:     [{"bytes_delta":3459,"fee_delta":{"denom":"ugnot","amount":345900},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay2"}]
+INFO:       
+TX HASH:    KI+DiWzX5tOtCkL6KmxNR2ty3NSvqh4/EzLn76OY4sA=
+=== PAY ===
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   7213754
+HEIGHT:     1548343
+STORAGE DELTA:  2245 bytes
+STORAGE FEE:    224500ugnot
+TOTAL TX COST:  234500ugnot
+EVENTS:     [{"from":"g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw","to":"g1qskdlhjned2v2afu5ytu2ep2gkuhf6nua7y9x5","coins":[{"denom":"ugnot","amount":1000003}]},{"bytes_delta":2245,"fee_delta":{"denom":"ugnot","amount":224500},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay2"}]
+INFO:       
+TX HASH:    s9y2cEPRPZvsFXlCosTrfBoUSdDgyKuyNpZn5ozFsvY=
+=== OPEN DISPUTE ===
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   5245257
+HEIGHT:     1548344
+STORAGE DELTA:  65 bytes
+STORAGE FEE:    6500ugnot
+TOTAL TX COST:  16500ugnot
+EVENTS:     [{"bytes_delta":65,"fee_delta":{"denom":"ugnot","amount":6500},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay2"}]
+INFO:       
+TX HASH:    rOQiY4EICXTlaxbHFs0cyb1OEmM4JY6gYyd71XzWNVQ=
+=== RULE 7000/3000 ===
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   6179959
+HEIGHT:     1548345
+STORAGE DELTA:  34 bytes
+STORAGE FEE:    3400ugnot
+TOTAL TX COST:  13400ugnot
+EVENTS:     [{"from":"g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w","to":"g1qskdlhjned2v2afu5ytu2ep2gkuhf6nua7y9x5","coins":[{"denom":"ugnot","amount":100000}]},{"bytes_delta":34,"fee_delta":{"denom":"ugnot","amount":3400},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay2"}]
+INFO:       
+TX HASH:    lmtYMcFvr43+hUK83z2T0esI6YYk9+8Jm4tRJXBJrwE=
+=== GET INVOICE 1 ===
+height: 0
+data: (struct{(1 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000003 int64),("TavernPay v2 partial ruling 70/30" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d" .uverse.address),("disputed" string),("split" string),(7000 int64),(3000 int64),("Partial delivery: 70 percent accepted" string),(1796127315 int64),(1796732115 int64),(1796127318 int64),(1796732118 int64),(1796127322 int64),(1796127325 int64),(1796300125 int64),(100000 int64),(false bool),( .uverse.address),(0 int64),(0 int64),(false bool),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay2.Invoice)
+=== GET STATS ===
+height: 0
+data: (struct{(1 int64),(0 int64),(1 int64),(0 int64),(0 int64),(0 int64),(0 int64),(1000003 int64),(0 int64),(100000 int64),(1100003 int64),(0 int64),(1 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay2.Stats)
+=== EARLY EXECUTE (must reject) ===
+Enter password.
+GAS WANTED: 10000000
+GAS USED:   4133151
+HEIGHT:     0
+EVENTS:     []
+INFO:       vm.version=v1.8.0-rc.1, suggested gas-wanted (gas used + 5%): 4339809
+TX HASH:    
+--= Error =--
+Data: appeal window still open
+Msg Traces:
+    0  github.com/gnolang/gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"appeal window still open", args:[]interface {}(nil)}
+Msg Traces:
+    0  /gnoroot/tm2/pkg/errors/errors.go:103 - VM panic: appeal window still open
+Stacktrace:
+panic: appeal window still open
+require at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay2/tavernpay2.gno:190
+ExecuteRuling at gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay2/tavernpay2.gno:590
+
+
+Stack Trace:
+    0  /gnoroot/tm2/pkg/errors/errors.go:88
+    1  /gnoroot/tm2/pkg/errors/errors.go:103
+    2  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1560
+    3  /gnoroot/gno.land/pkg/sdk/vm/keeper.go:1514
+    4  /usr/local/go/src/runtime/panic.go:783
+... 29 more lines elided,events:[]
+--= /Error =--
+=== AFTER SETUP BALANCES ===
+--- g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre
+height: 0
+data: "2064100ugnot"
+--- g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw
+height: 0
+data: "448697ugnot"
+--- g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w
+height: 0
+data: "1546800ugnot"
+--- g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d
+height: 0
+data: "1312000ugnot"

@@ -1,0 +1,15 @@
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   5027874
+HEIGHT:     1525546
+EVENTS:     [{"from":"g146cvn65k9nde99vfmnukpkknjjyldexe7dff8p","to":"g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d","coins":[{"denom":"ugnot","amount":1000000}]}]
+INFO:       
+TX HASH:    2s3BP3dbFrvpcujzOTKoOeRY9Z3ssJf3gwNLW0gD2Uc=
+height: 0
+data: (struct{(15 int64),(1 int64),(3 int64),(4 int64),(1 int64),(1 int64),(4000000 int64),(1000000 int64),(200000 int64),(5200000 int64),(2 int64),(9 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Stats)
+height: 0
+data: (slice[(struct{("g1pg6pfpck6gghgf5yy38p66ek9j40er4ye07t2z" .uverse.address),("g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d" .uverse.address),("short-lived-bot" string),(2500000 int64),(0 int64),(0 int64),(1796046427 int64),(false bool),(1796042827 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Agent),(struct{("g1rhcndeklpwhde5xpwkpgkgkjppey8vyp8xkucl" .uverse.address),("g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d" .uverse.address),("buyer-bot" string),(2500000 int64),(2000000 int64),(1000000 int64),(1798634714 int64),(false bool),(1796042714 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Agent)] []gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay.Agent)
