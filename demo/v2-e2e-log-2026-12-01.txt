@@ -119,3 +119,84 @@ data: "1546800ugnot"
 --- g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d
 height: 0
 data: "1312000ugnot"
+
+=== PRE-EXECUTION CHECK 2026-12-03 19:20 WIB ===
+now_epoch: 1796300419 AppealUntil: 1796300125
+--- GetInvoice(1)
+height: 0
+data: (struct{(1 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000003 int64),("TavernPay v2 partial ruling 70/30" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d" .uverse.address),("disputed" string),("split" string),(7000 int64),(3000 int64),("Partial delivery: 70 percent accepted" string),(1796127315 int64),(1796732115 int64),(1796127318 int64),(1796732118 int64),(1796127322 int64),(1796127325 int64),(1796300125 int64),(100000 int64),(false bool),( .uverse.address),(0 int64),(0 int64),(false bool),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay2.Invoice)
+--- GetStats()
+height: 0
+data: (struct{(1 int64),(0 int64),(1 int64),(0 int64),(0 int64),(0 int64),(0 int64),(1000003 int64),(0 int64),(100000 int64),(1100003 int64),(0 int64),(1 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay2.Stats)
+--- Balances pre-execution (note: higher than 1 Dec setup balances; v1 follow-ups on 2 Dec moved these accounts)
+--- g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre
+height: 0
+data: "3054100ugnot"
+--- g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw
+height: 0
+data: "1418697ugnot"
+--- g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w
+height: 0
+data: "1766800ugnot"
+--- g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d
+height: 0
+data: "1312000ugnot"
+--- g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd
+height: 0
+data: "65968100ugnot"
+=== EXECUTE RULING 2026-12-03 ===
+Enter password.
+
+
+
+OK!
+GAS WANTED: 10000000
+GAS USED:   7619689
+HEIGHT:     1595744
+STORAGE DELTA:  -1 bytes
+STORAGE REFUND: 100ugnot
+TOTAL TX COST:  9900ugnot
+EVENTS:     [{"from":"g1qskdlhjned2v2afu5ytu2ep2gkuhf6nua7y9x5","to":"g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw","coins":[{"denom":"ugnot","amount":693002}]},{"from":"g1qskdlhjned2v2afu5ytu2ep2gkuhf6nua7y9x5","to":"g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre","coins":[{"denom":"ugnot","amount":297001}]},{"from":"g1qskdlhjned2v2afu5ytu2ep2gkuhf6nua7y9x5","to":"g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w","coins":[{"denom":"ugnot","amount":110000}]},{"bytes_delta":-1,"fee_refund":{"denom":"ugnot","amount":100},"pkg_path":"gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay2","refund_withheld":false}]
+INFO:       
+TX HASH:    qJH4QBmbZggfuwY575QqnA6VCVvwBObUKxGXO4V0uHM=
+
+=== POST-EXECUTION VERIFICATION 2026-12-03 ===
+ExecuteRuling TX HASH: qJH4QBmbZggfuwY575QqnA6VCVvwBObUKxGXO4V0uHM= HEIGHT: 1595744 GAS USED: 7619689 TOTAL TX COST: 9900ugnot
+--- GetInvoice(1) post
+height: 0
+data: (struct{(1 int64),("g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre" .uverse.address),("g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw" .uverse.address),("" .uverse.address),(1000003 int64),("TavernPay v2 partial ruling 70/30" string),("g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w" .uverse.address),("g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d" .uverse.address),("settled" string),("split" string),(7000 int64),(3000 int64),("Partial delivery: 70 percent accepted" string),(1796127315 int64),(1796732115 int64),(1796127318 int64),(1796732118 int64),(1796127322 int64),(1796127325 int64),(1796300125 int64),(0 int64),(false bool),( .uverse.address),(0 int64),(0 int64),(false bool),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(693002 int64),(297001 int64),(10000 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay2.Invoice)
+--- GetStats() post
+height: 0
+data: (struct{(1 int64),(0 int64),(0 int64),(0 int64),(0 int64),(1 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(0 int64),(1 int64)} gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay2.Stats)
+--- Balances post-execution
+--- g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre
+height: 0
+data: "3351101ugnot"
+--- g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw
+height: 0
+data: "2111699ugnot"
+--- g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w
+height: 0
+data: "1876800ugnot"
+--- g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d
+height: 0
+data: "1312000ugnot"
+--- g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd
+height: 0
+data: "65958200ugnot"
+--- qrender invoice/1 post
+height: 0
+data: # Invoice #1
+
+- Status: **settled**
+- Amount: **1.3 GNOT**
+- Payee: `g1lnhazg96mhycyd4lpz5zkdts72w7xn87km2cre`
+- Payer: `g1u3dgeuss9fya478q9mp9p7le8zgs4za394gtmw`
+- Judge: `g1tcp9t3d5gcpa9tmy0qkfxtkdcme7l5nh9gj64w`
+- Appeal judge: `g1tzkpjgeahmw6atwr9lafutn3gcmp49e7jgaz6d`
+- Memo: “TavernPay v2 partial ruling 70/30”
+- Created: 1796127315 · Expires: 1796732115
+- Paid: 1796127318 · Release after: 1796732118
+- Disputed: 1796127322 · Reason: “Partial delivery: 70 percent accepted”
+- Ruling: **split** · buyer 7000 bps / seller 3000 bps · Appeal until: 1796300125
+- Ruling settlement: buyer 0.693002 GNOT · seller 0.297001 GNOT · judge fee 0.10000 GNOT

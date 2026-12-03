@@ -10,7 +10,7 @@ TavernPay is a Gno.land realm + Next.js dashboard for the **Gnome Tavern Hackath
 
 > **Status — read this first:** the v1 realm is **✅ LIVE on the Onyx testnet since 30 Nov 2026 ~19:45 WIB**. The first submission (height 1523944, 3.5M ugnot deposit ceiling) parked under Onyx's `"inert"` policy because the storage deposit (~4.82M ugnot) exceeded the declared ceiling — gpao had already PASSED it, but the enable failed on the deposit. Re-submitted with the default 100,000,000 ugnot ceiling (tx `vxSg/DX70KWzCJ+Ax/aIgr5mOnfQek0RuEDmA+JrAu0=`, height **1524336**); gpao auto-enabled it within ~2 min. `qpkgmeta_json` status `live`, `GetStats()` answers, gnoweb serves the realm. Live flows ran on-chain 30 Nov ~19:41–19:47 WIB and the 1-hour expiry rejections 20:48 WIB — every tx hash in [`docs/ONCHAIN-EVIDENCE.md`](docs/ONCHAIN-EVIDENCE.md) §A–B.12, copied from terminal output, never invented. The public dashboard runs with `TAVERNPAY_REALM_DEPLOYED=1` and reads the chain.
 >
-> **V2 update (1 Dec 2026):** TavernPay v2 is **✅ LIVE beside v1** at `gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay2` (deploy tx `A3X0IybhAuivAP6RpiL/vt1wCUhUH9We49YjnUItXP4=`, height **1548321**). It adds basis-point partial dispute rulings plus a pre-agreed appeal judge, with **26/26** `gno test` passing. A real 70/30 E2E invoice is already ruled on-chain (invoice #1, 1,000,003 ugnot); execution is time-locked until **Thu 3 Dec 2026 19:15:25 WIB** and scheduled. V1 and its 2/7 Dec follow-ups are untouched. Full v2 proof: [`docs/EVIDENCE-V2.md`](docs/EVIDENCE-V2.md).
+> **V2 update (3 Dec 2026):** TavernPay v2 is **✅ LIVE beside v1** at `gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay2` (deploy tx `A3X0IybhAuivAP6RpiL/vt1wCUhUH9We49YjnUItXP4=`, height **1548321**). It adds basis-point partial dispute rulings plus a pre-agreed appeal judge, with **26/26** `gno test` passing. A real 70/30 E2E invoice (invoice #1, 1,000,003 ugnot) was ruled on-chain and **executed Thu 3 Dec 2026** after the appeal window (execute tx `qJH4QBmbZggfuwY575QqnA6VCVvwBObUKxGXO4V0uHM=`, height **1595744**): buyer **693,002**, seller **297,001**, judge fee **10,000** (judge received bond+fee 110,000), status `settled`, escrow/bond pools back to zero. V1 and its 2/7 Dec follow-ups are untouched. Full v2 proof: [`docs/EVIDENCE-V2.md`](docs/EVIDENCE-V2.md).
 
 ## What it does
 
@@ -34,7 +34,7 @@ V2 closes the one dispute gap v1 had against partial-ruling escrow designs: a ju
 | Terminal status | released / refunded | released / refunded / **settled** |
 | Solvency | balance == escrow + allowances + bonds | identical invariant, asserted after partial settlement |
 
-Live v2 proof: invoice #1 for **1,000,003 ugnot** was created, paid, disputed, and ruled **7000/3000** on Onyx (rule tx `lmtYMcFvr43+hUK83z2T0esI6YYk9+8Jm4tRJXBJrwE=`, height 1548345). Expected execution: buyer **693,002**, seller **297,001**, judge fee **10,000**, judge bond + fee **110,000**. An early `ExecuteRuling` already reverted with `appeal window still open`; execution is scheduled after **Thu 3 Dec 2026 19:15:25 WIB**. See [`docs/EVIDENCE-V2.md`](docs/EVIDENCE-V2.md) and the live page at https://tavernpay-ten.vercel.app/v2.
+Live v2 proof: invoice #1 for **1,000,003 ugnot** was created, paid, disputed, and ruled **7000/3000** on Onyx (rule tx `lmtYMcFvr43+hUK83z2T0esI6YYk9+8Jm4tRJXBJrwE=`, height 1548345), then **executed and settled Thu 3 Dec 2026** (execute tx `qJH4QBmbZggfuwY575QqnA6VCVvwBObUKxGXO4V0uHM=`, height 1595744): buyer **693,002**, seller **297,001**, judge fee **10,000**, judge bond + fee **110,000**; final `EscrowTotal=0`, `BondTotal=0`, `SettledCount=1`, realm balance 0. An early `ExecuteRuling` had correctly reverted with `appeal window still open` before the window closed. See [`docs/EVIDENCE-V2.md`](docs/EVIDENCE-V2.md) and the live page at https://tavernpay-ten.vercel.app/v2.
 
 ## How it beats Tavern Wagers
 
@@ -126,7 +126,7 @@ tavernpay/
 │   ├── DESIGN-tavernpay.md   # v1 realm spec (single source of truth for v1)
 │   ├── ARCHITECTURE.md       # mechanism deep-dive + invariants + security
 │   ├── ONCHAIN-EVIDENCE.md   # v1 deploy proof + live-flow tables
-│   └── EVIDENCE-V2.md        # v2 deploy + 70/30 E2E proof + execution follow-up
+│   └── EVIDENCE-V2.md        # v2 deploy + 70/30 E2E proof + executed settlement
 ├── demo/
 │   └── DEMO-SCRIPT.md        # multi-wallet demo shoot plan (ready to film on enablement)
 └── web/                      # Next.js 16 dashboard (Adena + qeval_json reads)

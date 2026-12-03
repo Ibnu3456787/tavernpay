@@ -48,6 +48,12 @@ const EVIDENCE_TXS = [
     height: "1548345",
     note: "100,000 ugnot judge bond locked; AppealUntil 1796300125",
   },
+  {
+    label: "ExecuteRuling 70/30 — settled",
+    hash: "qJH4QBmbZggfuwY575QqnA6VCVvwBObUKxGXO4V0uHM=",
+    height: "1595744",
+    note: "buyer 693,002 · seller 297,001 · judge fee 10,000 (bond+fee 110,000); escrow → 0; status settled",
+  },
 ];
 
 function formatWib(unixSec: number): string {
@@ -323,9 +329,9 @@ export default function V2Page() {
         <section className="card">
           <h2>Recorded Onyx evidence</h2>
           <p className="sub">
-            Hashes below are copied from the live terminal log. The execution hash is
-            added after the appeal window passes; until then, the live realm state
-            above is the source of truth.
+            Hashes below are copied from the live terminal log, including the
+            ExecuteRuling settlement after the appeal window passed. The live realm
+            state above remains the source of truth.
           </p>
           <div className="feed mt">
             {EVIDENCE_TXS.map((tx) => (
@@ -353,7 +359,7 @@ export default function V2Page() {
                 </span>
                 <span className="meta" style={{ display: "block" }}>
                   {executed
-                    ? "Live invoice state shows the settled buyer/seller/fee amounts."
+                    ? "Executed 3 Dec 2026, height 1595744 (tx qJH4QBmbZggfuwY575QqnA6VCVvwBObUKxGXO4V0uHM=): buyer 693,002 ugnot, seller 297,001 ugnot, judge bond + fee 110,000 ugnot, escrow → 0, status settled."
                     : `Earliest ${formatWib(executeAt)}. Expected: buyer 693,002 ugnot, seller 297,001 ugnot, judge bond + fee 110,000 ugnot, escrow → 0, status settled.`}
                 </span>
               </span>

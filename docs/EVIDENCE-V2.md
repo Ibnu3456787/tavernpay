@@ -1,7 +1,8 @@
 # TavernPay v2 — partial-ruling evidence
 
-Status: **v2 realm live on Onyx testnet; 70/30 E2E ruled on-chain; execution
-time-locked until Thu 3 Dec 2026 19:15:25 WIB and scheduled.**
+Status: **v2 realm live on Onyx testnet; 70/30 E2E EXECUTED and settled
+on-chain Thu 3 Dec 2026 (tx `qJH4QBmbZggfuwY575QqnA6VCVvwBObUKxGXO4V0uHM=`,
+height 1595744).**
 
 TavernPay v2 adds basis-point partial dispute rulings beside the untouched v1
 realm. The v1 time-locked follow-ups (`ExecuteRuling` #9/#14 on 2 Dec and
@@ -78,6 +79,7 @@ seller **297,001** (remainder to seller), fee **10,000**; sum **1,000,003**.
 | OpenDispute | `rOQiY4EICXTlaxbHFs0cyb1OEmM4JY6gYyd71XzWNVQ=` | 1548344 | status `disputed`; reason stored |
 | RuleDispute 7000/3000 | `lmtYMcFvr43+hUK83z2T0esI6YYk9+8Jm4tRJXBJrwE=` | 1548345 | ruling `split`; buyer 7000 bps; seller 3000 bps; bond 100,000; `RuledAt=1796127325`; `AppealUntil=1796300125` |
 | Early ExecuteRuling | *no tx — rejected at deliver* | 0 | `appeal window still open`; invoice stayed disputed |
+| ExecuteRuling 70/30 | `qJH4QBmbZggfuwY575QqnA6VCVvwBObUKxGXO4V0uHM=` | 1595744 | status `settled`; buyer 693,002; seller 297,001; judge 110,000 (bond+fee); gas used 7,619,689; total tx cost 9,900 ugnot (executor alice) |
 
 `GetStats()` after setup:
 
@@ -100,24 +102,43 @@ Balances after setup (ugnot):
 
 Raw E2E log: [`../demo/v2-e2e-log-2026-12-01.txt`](../demo/v2-e2e-log-2026-12-01.txt).
 
-## Execution follow-up
+## Execution — settled 3 Dec 2026
 
-Earliest execution: **Thu 3 Dec 2026 19:15:25 WIB** (`AppealUntil=1796300125`).
-A run-once follow-up is scheduled for **Thu 3 Dec 2026 19:20 WIB** to execute
-and verify the split. Expected gross movements at execution, before the
-executor’s own tx cost:
+Executed **Thu 3 Dec 2026 19:20 WIB** (appeal window closed 19:15:25 WIB,
+`AppealUntil=1796300125`) by executor `alice`
+(`g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd`), so party balances show pure
+gross movements. Tx hash `qJH4QBmbZggfuwY575QqnA6VCVvwBObUKxGXO4V0uHM=`,
+height **1595744**, gas used **7,619,689**, total tx cost **9,900 ugnot**
+(storage refund 100 ugnot). Events: realm → payer 693,002; realm → creator
+297,001; realm → judge 110,000 (bond 100,000 + fee 10,000).
 
-| Account | Expected gross movement | Expected balance before executor gas |
-|---|---:|---:|
-| Payer / buyer | +693,002 | 1,141,699 |
-| Creator / seller | +297,001 | 2,361,101 |
-| Judge | +110,000 (bond 100,000 + fee 10,000) | 1,656,800 |
-| Realm | −1,100,003 | 0 |
+Final `GetInvoice(1)`: status `settled`; ruling `split` 7000/3000;
+`SettledBuyer=693002`; `SettledSeller=297001`; `SettledJudgeFee=10000`;
+`JudgeBond=0`. Check: 693,002 + 297,001 + 10,000 = 1,000,003 ✅ (zero dust).
 
-Expected final state: invoice #1 `settled`; `SettledBuyer=693002`;
-`SettledSeller=297001`; `SettledJudgeFee=10000`; `EscrowTotal=0`;
-`BondTotal=0`; `SettledCount=1`; realm balance `0`.
+Final `GetStats()`:
 
-The follow-up must append the execution tx hash, height, final `GetInvoice(1)`
-and `GetStats()` outputs, and final balances here before the DoraHacks build
-page is updated with the executed-split claim.
+```text
+InvoiceCount 1 · Paid 0 · Disputed 0 · Released 0 · Refunded 0 · Settled 1
+Cancelled 0 · EscrowTotal 0 · AllowanceTotal 0 · BondTotal 0
+RealmBalance 0 · AgentCount 0 · ReceiptCount 1
+```
+
+Solvency: `0 == 0 + 0 + 0` ✅.
+
+Balances (ugnot). Note: pre-execution balances on 3 Dec were higher than the
+1 Dec setup balances above because the separate v1 follow-ups on 2 Dec moved
+the same party accounts; the v2 gross movements below are exact.
+
+| Account | Pre-execution (3 Dec) | Gross movement | Final |
+|---|---:|---:|---:|
+| Payer / buyer | 1,418,697 | +693,002 | 2,111,699 |
+| Creator / seller | 3,054,100 | +297,001 | 3,351,101 |
+| Judge | 1,766,800 | +110,000 (bond+fee) | 1,876,800 |
+| Appeal judge | 1,312,000 | 0 | 1,312,000 |
+| Executor alice | 65,968,100 | −9,900 (tx cost) | 65,958,200 |
+
+`qrender invoice/1` confirms: Status **settled**; Ruling **split** buyer
+7000 bps / seller 3000 bps; Ruling settlement buyer 0.693002 GNOT · seller
+0.297001 GNOT · judge fee 0.10000 GNOT. Raw execution + verification outputs
+are appended in [`../demo/v2-e2e-log-2026-12-01.txt`](../demo/v2-e2e-log-2026-12-01.txt).
