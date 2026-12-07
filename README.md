@@ -36,6 +36,10 @@ V2 closes the one dispute gap v1 had against partial-ruling escrow designs: a ju
 
 Live v2 proof: invoice #1 for **1,000,003 ugnot** was created, paid, disputed, and ruled **7000/3000** on Onyx (rule tx `lmtYMcFvr43+hUK83z2T0esI6YYk9+8Jm4tRJXBJrwE=`, height 1548345), then **executed and settled Thu 3 Dec 2026** (execute tx `qJH4QBmbZggfuwY575QqnA6VCVvwBObUKxGXO4V0uHM=`, height 1595744): buyer **693,002**, seller **297,001**, judge fee **10,000**, judge bond + fee **110,000**; final `EscrowTotal=0`, `BondTotal=0`, `SettledCount=1`, realm balance 0. An early `ExecuteRuling` had correctly reverted with `appeal window still open` before the window closed. See [`docs/EVIDENCE-V2.md`](docs/EVIDENCE-V2.md) and the live page at https://tavernpay-ten.vercel.app/v2.
 
+## MCP server — agents hire, pay, and dispute via tools
+
+**Update (7 Dec 2026):** TavernPay v2 is exposed as an [MCP](https://modelcontextprotocol.io) server — [`mcp/`](mcp/README.md) ships 23 tools (stats, solvency check, invoices, agents, receipts, exact bps split preview; create/pay/pay-as-agent/confirm/dispute/rule/appeal/execute; agent registry + allowances) that any MCP client (Claude Code, Cursor, custom agents) can call. Every write is simulated before broadcast, only allowlisted gnokey keys may sign, amounts are capped, and each tool re-reads chain state to return the verified result. Proven live on Onyx through the server itself: invoice #2 released **1,500,000 ugnot** to the creator through agent escrow (tx `D1J6q2FusAsXCWW+xIFWoLjCGu/2+AU+MKX4IiqcwFg=`, height 1678200), and invoice #3 carries a **6000/4000** ruling (tx `GGTE1xu01oj0ZTwXDIAzbfP1N2jIQnsnbwnnh0B1rXo=`, height 1678213; settlement 594,001 / 396,002 / fee 10,000 ugnot, zero dust, executing after the appeal window). Docs + runnable examples: https://tavernpay-ten.vercel.app/mcp · Full proof: [`docs/EVIDENCE-MCP.md`](docs/EVIDENCE-MCP.md).
+
 ## How it beats Tavern Wagers
 
 | Criterion (weight) | TavernPay | Tavern Wagers |
@@ -122,6 +126,7 @@ tavernpay/
 ├── deploy-v2/                # v2 production files ONLY (no tests). Copy-only;
 │   │                         # never edit here, keep in sync with realm-v2/.
 │   └── README.md
+├── mcp/                      # MCP server (23 tools) + runnable examples — see mcp/README.md
 ├── docs/
 │   ├── DESIGN-tavernpay.md   # v1 realm spec (single source of truth for v1)
 │   ├── ARCHITECTURE.md       # mechanism deep-dive + invariants + security
