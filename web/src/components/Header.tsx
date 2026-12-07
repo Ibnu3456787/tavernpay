@@ -10,6 +10,7 @@ const NAV = [
   { href: "/agents", label: "Agents" },
   { href: "/activity", label: "Activity" },
   { href: "/v2", label: "V2 rulings" },
+  { href: "/mcp", label: "MCP server" },
 ];
 
 export function Header() {
